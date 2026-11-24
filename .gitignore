@@ -1,0 +1,13 @@
+# 公开站点仓：这里只放「已经发布」的内容
+# 未发布草稿、配图源文件、工作笔记全部放在私有仓 Linuxdazhao/writing
+
+.DS_Store
+**/.DS_Store
+
+# 以下目录只应存在于写作私有仓，若出现在这里说明搬错了
+.agents/
+.socratic-learn-install/
+projects/
+scripts/
+/drafts/
+*.WORKTREE
