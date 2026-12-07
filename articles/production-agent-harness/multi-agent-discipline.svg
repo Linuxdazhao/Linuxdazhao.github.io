@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="680" viewBox="0 0 1440 680" role="img" aria-labelledby="title desc">
+  <title id="title">多 Agent 协作铁律：克制拆分，质检坚持“做题与阅卷分离”</title>
+  <desc id="desc">左上展示多 Agent 并行消耗 Token 对比（单跑 121K 对比并行 513K）与三大协同风险；右上明确只在这两种情况拆分；下栏展示 Proposer-Reviewer 隔离验收流，只传递 git diff、测试报告与截图等客观产物，不传做题人历史。</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#0f172a" stroke-opacity=".035" stroke-width="1"/>
+    </pattern>
+    <marker id="arrowPurple" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto">
+      <path d="M0 1L10 5 0 9Z" fill="#7c3aed"/>
+    </marker>
+    <style>
+      .title{font:700 33px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#0f172a}
+      .sub{font:400 16px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#64748b}
+      .labelRose{font:700 12.5px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1.1px;fill:#be123c}
+      .labelGreen{font:700 12.5px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1.1px;fill:#059669}
+      .labelPurple{font:700 12.5px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1.1px;fill:#6d28d9}
+      .cardTitle{font:700 17px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#0f172a}
+      .barLabel{font:700 13px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#334155}
+      .barVal{font:700 13px ui-monospace,SFMono-Regular,Menlo,monospace}
+      .rowHead{font:700 13.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .rowBody{font:500 12.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .stepHead{font:700 14.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .stepSub{font:500 12px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .footer{font:600 13px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#475569}
+      .mono{font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.7px;fill:#64748b}
+    </style>
+  </defs>
+
+  <!-- Canvas background -->
+  <rect width="1440" height="680" fill="#fbfcfe"/>
+  <rect width="1440" height="680" fill="url(#grid)"/>
+
+  <!-- Header -->
+  <text x="64" y="62" class="title">多 Agent 协作铁律：克制拆分，质检坚持“做题与阅卷分离”</text>
+  <text x="64" y="95" class="sub">并行只是跑得快、绝不省钱；只拆互不冲突的子任务，验收必须换一个没历史包袱的独立会话</text>
+  <text x="1376" y="62" text-anchor="end" class="mono">MULTI-AGENT · PROPOSER-REVIEWER</text>
+
+  <!-- ==================== TOP LEFT: COST & RISK REALITY ==================== -->
+  <g>
+    <rect x="64" y="124" width="642" height="244" rx="20" fill="#ffffff" stroke="#fecdd3" stroke-width="2"/>
+    <text x="92" y="154" class="labelRose">COST &amp; RISK REALITY · PARALLEL IS NOT CHEAPER</text>
+    <text x="92" y="182" class="cardTitle">账单真相：多 Agent 省时间，但极其费钱且易扯皮</text>
+
+    <!-- Bar 1: Single Agent -->
+    <text x="92" y="220" class="barLabel">单 Agent 独立跑</text>
+    <rect x="218" y="204" width="84" height="22" rx="6" fill="#3b82f6"/>
+    <text x="314" y="220" class="barVal" style="fill:#1d4ed8">121K Token</text>
+
+    <!-- Bar 2: Parallel Multi-Agent -->
+    <text x="92" y="254" class="barLabel">并行多 Subagent</text>
+    <rect x="218" y="238" width="320" height="22" rx="6" fill="#f43f5e"/>
+    <text x="550" y="254" class="barVal" style="fill:#be123c">513K Token (4.2×)</text>
+
+    <!-- Bottom risk callout -->
+    <rect x="92" y="278" width="586" height="72" rx="12" fill="#fff1f2" stroke="#fda4af" stroke-width="1.5"/>
+    <text x="112" y="305" class="rowBody" style="font-weight:700;fill:#be123c">为什么暴涨：每个子 Agent 都要重装系统提示词、工具目录与独立历史</text>
+    <text x="112" y="332" class="rowBody" style="fill:#9f1239">三大坑：同时改坏同一文件 · 互相附和抄错作业 · 前步出错后面错到底</text>
+  </g>
+
+  <!-- ==================== TOP RIGHT: TWO VALID SPLIT CASES ==================== -->
+  <g>
+    <rect x="734" y="124" width="642" height="244" rx="20" fill="#ffffff" stroke="#a7f3d0" stroke-width="2"/>
+    <text x="762" y="154" class="labelGreen">WHEN TO SPLIT · ONLY TWO VALID SCENARIOS</text>
+    <text x="762" y="182" class="cardTitle">克制拆分：只有这两种情况才值得开多 Agent</text>
+
+    <!-- Case 1 -->
+    <rect x="762" y="200" width="586" height="70" rx="12" fill="#ecfdf5" stroke="#34d399" stroke-width="1.6"/>
+    <text x="782" y="227" class="rowHead" style="fill:#065f46">✓ 场景一：各查各的互不踩脚，最后只交短结论</text>
+    <text x="782" y="253" class="rowBody" style="fill:#047857">同时调研多个独立模块或文档，不改同一文件，只把几百字摘要回传主干</text>
+
+    <!-- Case 2 -->
+    <rect x="762" y="282" width="586" height="70" rx="12" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.6"/>
+    <text x="782" y="309" class="rowHead" style="fill:#1e3a8a">✓ 场景二：超长任务“前期搭架子 + 后期分步接力”</text>
+    <text x="782" y="335" class="rowBody" style="fill:#1d4ed8">初始化 Agent 先建环境拆清单，执行 Agent 按进度逐项落盘，防窗口撑爆</text>
+  </g>
+
+  <!-- ==================== BOTTOM PANEL: PROPOSER-REVIEWER ISOLATION ==================== -->
+  <g>
+    <rect x="64" y="388" width="1312" height="218" rx="20" fill="#ffffff" stroke="#ddd6fe" stroke-width="2"/>
+    <text x="96" y="418" class="labelPurple">QUALITY GATE · PROPOSER-REVIEWER ISOLATION</text>
+    <text x="96" y="446" class="cardTitle">质量把关铁律：做题人（Proposer）与阅卷人（Reviewer）彻底分离</text>
+
+    <!-- Box 1: Proposer -->
+    <rect x="96" y="466" width="288" height="116" rx="14" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.8"/>
+    <text x="240" y="495" text-anchor="middle" class="stepHead" style="fill:#1e3a8a">① 做题人（Proposer）</text>
+    <text x="240" y="520" text-anchor="middle" class="stepSub" style="fill:#1d4ed8">写代码 · 改配置 · 跑自测</text>
+    <rect x="114" y="534" width="252" height="32" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
+    <text x="240" y="554" text-anchor="middle" class="stepSub" style="font-weight:600;fill:#475569">隐患：带试错惯性，极易盲目自信</text>
+
+    <!-- Arrow 1->2 -->
+    <path d="M384 524H412" fill="none" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#arrowPurple)"/>
+
+    <!-- Box 2: Artifact Firewall -->
+    <rect x="414" y="466" width="288" height="116" rx="14" fill="#fff7ed" stroke="#fb923c" stroke-width="1.8"/>
+    <text x="558" y="495" text-anchor="middle" class="stepHead" style="fill:#9a3412">② 隔离墙：只交客观产物</text>
+    <text x="558" y="520" text-anchor="middle" class="stepSub" style="fill:#c2410c">git diff · 测试报告 · 渲染截图</text>
+    <rect x="432" y="534" width="252" height="32" rx="8" fill="#fff1f2" stroke="#fda4af" stroke-width="1.2"/>
+    <text x="558" y="554" text-anchor="middle" class="stepSub" style="font-weight:700;fill:#be123c">严禁传入做题人的聊天推理历史</text>
+
+    <!-- Arrow 2->3 -->
+    <path d="M702 524H730" fill="none" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#arrowPurple)"/>
+
+    <!-- Box 3: Reviewer -->
+    <rect x="732" y="466" width="288" height="116" rx="14" fill="#faf5ff" stroke="#a78bfa" stroke-width="1.8"/>
+    <text x="876" y="495" text-anchor="middle" class="stepHead" style="fill:#5b21b6">③ 独立阅卷人（Reviewer）</text>
+    <text x="876" y="520" text-anchor="middle" class="stepSub" style="fill:#6d28d9">全新干净会话 · 零历史包袱</text>
+    <rect x="750" y="534" width="252" height="32" rx="8" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.2"/>
+    <text x="876" y="554" text-anchor="middle" class="stepSub" style="font-weight:600;fill:#5b21b6">只对照验收标准与客观证据打分</text>
+
+    <!-- Arrow 3->4 -->
+    <path d="M1020 524H1048" fill="none" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#arrowPurple)"/>
+
+    <!-- Box 4: Pass / Reject outcomes -->
+    <rect x="1050" y="466" width="294" height="52" rx="12" fill="#ecfdf5" stroke="#34d399" stroke-width="1.6"/>
+    <text x="1197" y="497" text-anchor="middle" class="rowHead" style="fill:#065f46">✓ 验收通过 → 合并或交付</text>
+
+    <rect x="1050" y="530" width="294" height="52" rx="12" fill="#fff1f2" stroke="#fda4af" stroke-width="1.6"/>
+    <text x="1197" y="561" text-anchor="middle" class="rowHead" style="fill:#be123c">✗ 打回返工 → 附客观问题清单</text>
+  </g>
+
+  <!-- Footer -->
+  <line x1="64" y1="628" x2="1376" y2="628" stroke="#dbe3ec"/>
+  <text x="64" y="658" class="footer">核心原则：能一个 Agent 干完绝不硬拆多 Agent；一旦需要质检，必须另开干净上下文交叉验收</text>
+  <text x="1376" y="658" text-anchor="end" class="mono">CLEAN CONTEXT REVIEW · OBJECTIVE ARTIFACTS ONLY</text>
+</svg>

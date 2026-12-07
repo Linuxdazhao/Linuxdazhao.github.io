@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="634" viewBox="0 0 1440 634" role="img" aria-labelledby="title desc">
+  <title id="title">生产级评测：连续成功率（Pass^k）、独立阅卷与双轨回归</title>
+  <desc id="desc">四格卡片展示生产级 Agent 评估与监控：左上对比 Pass@5 与 Pass^5 连续成功率；右上展示像 git bisect 一样的轨迹前缀二分重放；左下展示做题与阅卷分离加上边界集与保留集双轨回归门禁；右下总结缓存命中率、异步日志与费用步数封顶三项线上监控。</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#0f172a" stroke-opacity=".035" stroke-width="1"/>
+    </pattern>
+    <marker id="arrowBlue" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto">
+      <path d="M0 1L10 5 0 9Z" fill="#2563eb"/>
+    </marker>
+    <style>
+      .title{font:700 33px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#0f172a}
+      .sub{font:400 16px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#64748b}
+      .labelBlue{font:700 12.5px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1.1px;fill:#2563eb}
+      .labelRose{font:700 12.5px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1.1px;fill:#be123c}
+      .labelGreen{font:700 12.5px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1.1px;fill:#059669}
+      .labelSlate{font:700 12.5px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1.1px;fill:#475569}
+      .cardTitle{font:700 17px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#0f172a}
+      .rowHead{font:700 14px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .rowBody{font:500 12.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .stepHead{font:700 14.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .stepSub{font:500 12.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .codePill{font:700 11.5px ui-monospace,SFMono-Regular,Menlo,monospace}
+      .pillTag{font:700 12.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .mono{font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.7px;fill:#64748b}
+    </style>
+  </defs>
+
+  <!-- Canvas background -->
+  <rect width="1440" height="634" fill="#fbfcfe"/>
+  <rect width="1440" height="634" fill="url(#grid)"/>
+
+  <!-- Header -->
+  <text x="64" y="62" class="title">生产级评测：连续成功率（Pass^k）、独立阅卷与双轨回归</text>
+  <text x="64" y="95" class="sub">单次跑通不代表线上稳定；测稳定性看连跑全对、验收坚持做题与阅卷分离，上线必跑新题加老题</text>
+  <text x="1376" y="62" text-anchor="end" class="mono">EVALUATION · PASS^K &amp; REGRESSION</text>
+
+  <!-- ==================== CARD 1 (TOP LEFT): PASS@K VS PASS^K ==================== -->
+  <g>
+    <rect x="64" y="124" width="642" height="240" rx="20" fill="#ffffff" stroke="#fecdd3" stroke-width="2"/>
+    <text x="92" y="154" class="labelRose">METRIC · STABILITY OVER LUCKY SHOT</text>
+    <text x="92" y="182" class="cardTitle">1. 指标从“蒙对一次”换成“连跑全对”</text>
+
+    <!-- Row 1: Pass@5 -->
+    <rect x="92" y="200" width="586" height="68" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="112" y="226" class="rowHead" style="fill:#334155">Pass@5（试 5 次蒙对 1 次）</text>
+    <rect x="480" y="209" width="182" height="26" rx="7" fill="#e2e8f0"/>
+    <text x="571" y="226" text-anchor="middle" class="codePill" style="fill:#334155">✓ ✗ ✗ ✗ ✗ = 通过</text>
+    <text x="112" y="252" class="rowBody" style="fill:#475569">只测能力上限，线上 5 次翻车 4 次也能拿到高分</text>
+
+    <!-- Row 2: Pass^5 -->
+    <rect x="92" y="280" width="586" height="68" rx="12" fill="#fff1f2" stroke="#fda4af" stroke-width="1.6"/>
+    <text x="112" y="306" class="rowHead" style="fill:#be123c">Pass^5（连跑 5 次全对）</text>
+    <rect x="480" y="289" width="182" height="26" rx="7" fill="#ffe4e6" stroke="#fda4af" stroke-width="1"/>
+    <text x="571" y="306" text-anchor="middle" class="codePill" style="fill:#be123c">✓ ✓ ✓ ✓ ✓ 才算通过</text>
+    <text x="112" y="332" class="rowBody" style="fill:#9f1239">单次 80% 成功率 → 连跑 5 次全对只剩 32.8%（0.8^5）</text>
+  </g>
+
+  <!-- ==================== CARD 2 (TOP RIGHT): PREFIX BISECT ==================== -->
+  <g>
+    <rect x="734" y="124" width="642" height="240" rx="20" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+    <text x="762" y="154" class="labelBlue">DEBUG · TRAJECTORY PREFIX BISECT</text>
+    <text x="762" y="182" class="cardTitle">2. 长任务跑歪怎么查：像 git bisect 二分重放</text>
+
+    <!-- Step 1-15 box -->
+    <rect x="762" y="200" width="252" height="86" rx="12" fill="#ecfdf5" stroke="#34d399" stroke-width="1.6"/>
+    <text x="888" y="232" text-anchor="middle" class="stepHead" style="fill:#065f46">第 1～15 步（锁死原轨迹）</text>
+    <text x="888" y="261" text-anchor="middle" class="stepSub" style="fill:#047857">中间态确认正常 ✓</text>
+
+    <!-- Arrow -->
+    <path d="M1014 243H1094" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+    <text x="1054" y="232" text-anchor="middle" style="font:700 11.5px -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;fill:#2563eb">二分切点</text>
+
+    <!-- Step 16-30 box -->
+    <rect x="1096" y="200" width="252" height="86" rx="12" fill="#fff7ed" stroke="#fb923c" stroke-width="1.6"/>
+    <text x="1222" y="232" text-anchor="middle" class="stepHead" style="fill:#9a3412">第 16～30 步（切点重放）</text>
+    <text x="1222" y="261" text-anchor="middle" class="stepSub" style="fill:#c2410c">继续二分锁定首次出错步 ✗</text>
+
+    <!-- Bottom pill -->
+    <rect x="762" y="300" width="586" height="48" rx="11" fill="#faf5ff" stroke="#d8b4fe" stroke-width="1.5"/>
+    <text x="1055" y="329" text-anchor="middle" class="rowBody" style="font-weight:600;fill:#6d28d9">快速揪出隐蔽错：代码改偏行、动作做对但总结汇报说反</text>
+  </g>
+
+  <!-- ==================== CARD 3 (BOTTOM LEFT): DUAL-TRACK REGRESSION ==================== -->
+  <g>
+    <rect x="64" y="384" width="642" height="222" rx="20" fill="#ffffff" stroke="#a7f3d0" stroke-width="2"/>
+    <text x="92" y="414" class="labelGreen">REGRESSION · BOUNDARY + HELD-OUT</text>
+    <text x="92" y="442" class="cardTitle">3. 验收与上线：做题阅卷分离 + 双轨回归</text>
+
+    <!-- Left suite -->
+    <rect x="92" y="460" width="276" height="76" rx="12" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.6"/>
+    <text x="230" y="490" text-anchor="middle" class="stepHead" style="fill:#1e3a8a">边界集（这次新修的 Bug）</text>
+    <text x="230" y="517" text-anchor="middle" class="stepSub" style="fill:#1d4ed8">确认新问题彻底修好</text>
+
+    <!-- Plus symbol -->
+    <text x="385" y="505" text-anchor="middle" style="font:700 22px -apple-system,BlinkMacSystemFont,sans-serif;fill:#64748b">+</text>
+
+    <!-- Right suite -->
+    <rect x="402" y="460" width="276" height="76" rx="12" fill="#ecfdf5" stroke="#34d399" stroke-width="1.6"/>
+    <text x="540" y="490" text-anchor="middle" class="stepHead" style="fill:#065f46">保留集（历史老题库）</text>
+    <text x="540" y="517" text-anchor="middle" class="stepSub" style="fill:#047857">确认旧功能没有退化</text>
+
+    <!-- Gate bar -->
+    <rect x="92" y="548" width="586" height="40" rx="10" fill="#0f172a"/>
+    <text x="385" y="573" text-anchor="middle" style="font:700 13.5px -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;fill:#34d399">✓ 独立上下文审客观产物 + 新旧两套题全绿 → 允许上线</text>
+  </g>
+
+  <!-- ==================== CARD 4 (BOTTOM RIGHT): OBSERVABILITY ==================== -->
+  <g>
+    <rect x="734" y="384" width="642" height="222" rx="20" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <text x="762" y="414" class="labelSlate">OBSERVABILITY · THREE PRODUCTION SIGNALS</text>
+    <text x="762" y="442" class="cardTitle">4. 线上监控只盯三件硬事</text>
+
+    <!-- Signal 1 -->
+    <rect x="762" y="458" width="586" height="38" rx="9" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+    <rect x="772" y="465" width="112" height="24" rx="6" fill="#2563eb"/>
+    <text x="828" y="481" text-anchor="middle" class="pillTag" style="fill:#ffffff">缓存命中率</text>
+    <text x="898" y="482" class="rowBody" style="fill:#1e3a8a">盯 cached_tokens / prompt_tokens，防隐式缓存静默失效</text>
+
+    <!-- Signal 2 -->
+    <rect x="762" y="504" width="586" height="38" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+    <rect x="772" y="511" width="112" height="24" rx="6" fill="#475569"/>
+    <text x="828" y="527" text-anchor="middle" class="pillTag" style="fill:#ffffff">日志走异步</text>
+    <text x="898" y="528" class="rowBody" style="fill:#334155">Trace 进后台队列不拖慢首字，事后轻量任务扫异常轨迹</text>
+
+    <!-- Signal 3 -->
+    <rect x="762" y="550" width="586" height="38" rx="9" fill="#fff7ed" stroke="#fdba74" stroke-width="1.4"/>
+    <rect x="772" y="557" width="112" height="24" rx="6" fill="#ea580c"/>
+    <text x="828" y="573" text-anchor="middle" class="pillTag" style="fill:#ffffff">费用步数封顶</text>
+    <text x="898" y="574" class="rowBody" style="fill:#9a3412">按 p50 / p95 / p99 控成本，设死单次任务最大步数与费用上限</text>
+  </g>
+</svg>

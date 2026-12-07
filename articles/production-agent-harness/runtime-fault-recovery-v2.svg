@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="632" viewBox="0 0 1440 632" role="img" aria-labelledby="title desc">
+  <title id="title">运行时故障定界与三道防空转保险丝</title>
+  <desc id="desc">上栏展示按 API 层、工具层、上下文层、控制流层定界的故障策略；下栏展示循环边界的三道确定性拦截 Hook（流式监控与断点续写、空转与假动作拦截、分级重试与阈值熔断）。</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#0f172a" stroke-opacity=".035" stroke-width="1"/>
+    </pattern>
+    <marker id="arrowBlue" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto">
+      <path d="M0 1L10 5 0 9Z" fill="#2563eb"/>
+    </marker>
+    <style>
+      .title{font:700 33px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#0f172a}
+      .sub{font:400 16px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#64748b}
+      .label{font:700 12.5px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1.1px;fill:#2563eb}
+      .cardTitle{font:700 18px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#0f172a}
+      .boxHead{font:700 14px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .boxLine{font:500 12.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .chipTitle{font:700 13.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .chipSub{font:500 12px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .footer{font:600 13px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#475569}
+      .mono{font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.7px;fill:#64748b}
+    </style>
+  </defs>
+
+  <!-- Canvas background -->
+  <rect width="1440" height="632" fill="#fbfcfe"/>
+  <rect width="1440" height="632" fill="url(#grid)"/>
+
+  <!-- Header -->
+  <text x="64" y="62" class="title">运行时故障定界与三道防空转保险丝</text>
+  <text x="64" y="95" class="sub">先拆分可重试基建噪声与不可重试逻辑错，再在循环外用确定性 Hook 拦住“界面看似在工作、后台死循环烧钱”</text>
+  <text x="1376" y="62" text-anchor="end" class="mono">FOUR-LAYER FAULT TAXONOMY · LOOP GUARDS</text>
+
+  <!-- ==================== STEP 01: FOUR-LAYER FAULT TAXONOMY ==================== -->
+  <g>
+    <rect x="64" y="124" width="1312" height="156" rx="20" fill="#ffffff" stroke="#dbe3ec" stroke-width="2"/>
+    <text x="92" y="154" class="label">STEP 01 · FOUR-LAYER FAULT CLASSIFICATION</text>
+    <text x="92" y="182" class="cardTitle" style="font-size:17px">按故障位置定界，查表决定“退避重试 / 自愈回喂 / 立即熔断”</text>
+
+    <rect x="92" y="198" width="302" height="64" rx="12" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.6"/>
+    <text x="243" y="224" text-anchor="middle" class="chipTitle" style="fill:#1e3a8a">API 层 · 429 限流 / 过载 / 截断</text>
+    <text x="243" y="246" text-anchor="middle" class="chipSub" style="fill:#1d4ed8">指数退避 + 抖动 · 尊重 Retry-After</text>
+
+    <rect x="410" y="198" width="302" height="64" rx="12" fill="#fff7ed" stroke="#fb923c" stroke-width="1.6"/>
+    <text x="561" y="224" text-anchor="middle" class="chipTitle" style="fill:#9a3412">工具层 · 幻觉调用 / 重复报错</text>
+    <text x="561" y="246" text-anchor="middle" class="chipSub" style="fill:#c2410c">程序修复畸形参 · 结构化报错 Hint 自愈</text>
+
+    <rect x="728" y="198" width="302" height="64" rx="12" fill="#faf5ff" stroke="#a78bfa" stroke-width="1.6"/>
+    <text x="879" y="224" text-anchor="middle" class="chipTitle" style="fill:#5b21b6">上下文层 · 窗口溢出 / 坏配对</text>
+    <text x="879" y="246" text-anchor="middle" class="chipSub" style="fill:#6d28d9">80% 同前缀压缩 · 生产补占位符</text>
+
+    <rect x="1046" y="198" width="302" height="64" rx="12" fill="#fff1f2" stroke="#fda4af" stroke-width="1.6"/>
+    <text x="1197" y="224" text-anchor="middle" class="chipTitle" style="fill:#9f1239">控制流层 · 死循环 / 死亡螺旋</text>
+    <text x="1197" y="246" text-anchor="middle" class="chipSub" style="fill:#be123c">指纹去重拦截 · 连败到阈值熔断</text>
+  </g>
+
+  <!-- ==================== STEP 02: THREE RUNTIME LOOP GUARDS ==================== -->
+  <g>
+    <rect x="64" y="300" width="1312" height="304" rx="22" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+    <text x="96" y="332" class="label">STEP 02 · RUNTIME LOOP GUARDS</text>
+    <text x="96" y="362" class="cardTitle">确认无法恢复前不向用户暴露中间态：三道确定性拦截 Hook</text>
+
+    <!-- Guard 1 -->
+    <rect x="96" y="382" width="388" height="198" rx="15" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.8"/>
+    <rect x="116" y="398" width="348" height="30" rx="8" fill="#dbeafe"/>
+    <text x="290" y="418" text-anchor="middle" class="boxHead" style="fill:#1e3a8a">1. 流式监控与断点续写</text>
+    <text x="120" y="458" class="boxLine" style="fill:#1e3a8a">• 空闲 Watchdog 定时掐断“连着不出字”静默卡死</text>
+    <text x="120" y="498" class="boxLine" style="fill:#1e3a8a">• SSE 句子级哈希去重，拦住百次复读（实测 685 次）</text>
+    <text x="120" y="538" class="boxLine" style="fill:#1e3a8a">• 达到最大输出触顶后，按预填或追尾指令断点续写</text>
+
+    <path d="M484 481H526" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+
+    <!-- Guard 2 -->
+    <rect x="526" y="382" width="388" height="198" rx="15" fill="#fff7ed" stroke="#fb923c" stroke-width="1.8"/>
+    <rect x="546" y="398" width="348" height="30" rx="8" fill="#ffedd5"/>
+    <text x="720" y="418" text-anchor="middle" class="boxHead" style="fill:#9a3412">2. 空转与假动作拦截</text>
+    <text x="550" y="458" class="boxLine" style="fill:#9a3412">• 拦截只出思考或“再确认下”却始终不调工具的空回合</text>
+    <text x="550" y="498" class="boxLine" style="fill:#9a3412">• 工具名 + 参数哈希指纹去重，原地打转立即要求换策略</text>
+    <text x="550" y="538" class="boxLine" style="fill:#9a3412">• 输出前 500 字相似度超 80% 时自动触发纠偏提醒</text>
+
+    <path d="M914 481H956" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+
+    <!-- Guard 3 -->
+    <rect x="956" y="382" width="388" height="198" rx="15" fill="#faf5ff" stroke="#a78bfa" stroke-width="1.8"/>
+    <rect x="976" y="398" width="348" height="30" rx="8" fill="#ede9fe"/>
+    <text x="1150" y="418" text-anchor="middle" class="boxHead" style="fill:#5b21b6">3. 分级重试与阈值熔断</text>
+    <text x="980" y="458" class="boxLine" style="fill:#5b21b6">• 前后台分离：标题/联想等辅助调用失败即弃，不抢主配额</text>
+    <text x="980" y="498" class="boxLine" style="fill:#5b21b6">• 压缩/续写/重试分别计数，连败 2～5 次即熔断转人工</text>
+    <text x="980" y="538" class="boxLine" style="fill:#5b21b6">• 异常捕获与退出钩子内部严禁再次调用 LLM（防无限递归）</text>
+  </g>
+
+</svg>

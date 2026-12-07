@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="640" viewBox="0 0 1440 640" role="img" aria-labelledby="title desc">
+  <title id="title">按活派模型（ModelRegistry）：大活走旗舰，杂活走轻量</title>
+  <desc id="desc">上栏展示通过 ModelRegistry 角色别名分流，复杂规划与审校走旗舰模型，分类起标题等高频杂活走便宜 10 到 20 倍的轻量 Flash 模型，并在前端切换模型时锁死只改主对话指针；下栏展示自家业务题库选型的三把尺子。</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#0f172a" stroke-opacity=".035" stroke-width="1"/>
+    </pattern>
+    <marker id="arrowPurple" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto">
+      <path d="M0 1L10 5 0 9Z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrowGreen" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto">
+      <path d="M0 1L10 5 0 9Z" fill="#10b981"/>
+    </marker>
+    <style>
+      .title{font:700 33px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#0f172a}
+      .sub{font:400 16px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#64748b}
+      .labelBlue{font:700 12.5px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1.1px;fill:#2563eb}
+      .labelSlate{font:700 12.5px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1.1px;fill:#475569}
+      .cardTitle{font:700 17.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#0f172a}
+      .stepHead{font:700 15px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .stepSub{font:500 12.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .rowHead{font:700 13.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .footer{font:600 13px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#475569}
+      .mono{font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.7px;fill:#64748b}
+    </style>
+  </defs>
+
+  <!-- Canvas background -->
+  <rect width="1440" height="640" fill="#fbfcfe"/>
+  <rect width="1440" height="640" fill="url(#grid)"/>
+
+  <!-- Header -->
+  <text x="64" y="62" class="title">按活派模型（ModelRegistry）：大活走旗舰，杂活走轻量</text>
+  <text x="64" y="95" class="sub">用角色指针动态分流替代写死模型名；用户前端切旗舰时只切主对话，后台杂活锁死轻量模型</text>
+  <text x="1376" y="62" text-anchor="end" class="mono">MODEL TIERING · ROLE-BASED ROUTING</text>
+
+  <!-- ==================== TOP PANEL: MODEL REGISTRY ROUTING ==================== -->
+  <g>
+    <rect x="64" y="124" width="1312" height="266" rx="22" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+    <text x="96" y="156" class="labelBlue">ROLE-BASED ROUTING · MODELREGISTRY</text>
+    <text x="96" y="185" class="cardTitle">角色指针动态分流：让旗舰干重活，让 Flash 扛杂活</text>
+
+    <!-- Left dark router box -->
+    <rect x="96" y="204" width="224" height="164" rx="14" fill="#0f172a"/>
+    <text x="208" y="240" text-anchor="middle" style="font:700 17px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#ffffff">ModelRegistry</text>
+    <text x="208" y="264" text-anchor="middle" style="font:600 12.5px -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;fill:#93c5fd">角色指针配置中心</text>
+    <line x1="120" y1="278" x2="296" y2="278" stroke="#334155" stroke-width="1"/>
+    <text x="208" y="302" text-anchor="middle" style="font:500 12.5px -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;fill:#e2e8f0">代码只调用角色别名</text>
+    <text x="208" y="325" text-anchor="middle" style="font:500 12.5px -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;fill:#e2e8f0">后端按配置热切版本</text>
+    <text x="208" y="348" text-anchor="middle" style="font:600 12.5px -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;fill:#34d399">免改代码即可降本升级</text>
+
+    <!-- Fork paths -->
+    <path d="M320 286 C352 286, 352 241, 382 241" fill="none" stroke="#7c3aed" stroke-width="2.4" marker-end="url(#arrowPurple)"/>
+    <path d="M320 286 C352 286, 352 331, 382 331" fill="none" stroke="#10b981" stroke-width="2.4" marker-end="url(#arrowGreen)"/>
+
+    <!-- Tier 1: Flagship -->
+    <rect x="386" y="204" width="514" height="74" rx="13" fill="#faf5ff" stroke="#a78bfa" stroke-width="1.8"/>
+    <text x="406" y="233" class="stepHead" style="fill:#5b21b6">main_agent / reviewer → 旗舰推理模型</text>
+    <text x="406" y="260" class="stepSub" style="fill:#6d28d9">复杂规划 · 多步写代码 · 关键代码审校（把预算花在刀刃上）</text>
+
+    <!-- Tier 2: Utility Flash -->
+    <rect x="386" y="294" width="514" height="74" rx="13" fill="#ecfdf5" stroke="#34d399" stroke-width="1.8"/>
+    <text x="406" y="323" class="stepHead" style="fill:#065f46">utility_fast → 轻量 Flash 模型（成本仅为旗舰 1/10～1/20）</text>
+    <text x="406" y="350" class="stepSub" style="fill:#047857">意图分类 · 起标题 · 查询改写 · 简单总结 · 模板化指标查询</text>
+
+    <!-- Right Guard Box -->
+    <rect x="930" y="204" width="414" height="164" rx="14" fill="#fff1f2" stroke="#fda4af" stroke-width="1.8"/>
+    <text x="950" y="232" class="rowHead" style="fill:#be123c">防漏钱红线：锁死前端切换范围</text>
+
+    <rect x="950" y="248" width="374" height="48" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.4"/>
+    <text x="968" y="277" class="stepSub" style="font-weight:700;fill:#065f46">✓ 用户前端切旗舰 → 只改 main_agent 指针</text>
+
+    <rect x="950" y="306" width="374" height="48" rx="10" fill="#ffffff" stroke="#fda4af" stroke-width="1.4"/>
+    <text x="968" y="335" class="stepSub" style="font-weight:700;fill:#be123c">✗ 后台标题/分类/提取 → 锁死 Flash 严禁切贵</text>
+  </g>
+
+  <!-- ==================== BOTTOM PANEL: THREE SELECTION CRITERIA ==================== -->
+  <g>
+    <rect x="64" y="412" width="1312" height="162" rx="22" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <text x="96" y="443" class="labelSlate">BENCHMARK ON YOUR DATA · THREE SELECTION CRITERIA</text>
+    <text x="96" y="472" class="cardTitle">在自家业务题库实测三把尺子，直接用数据定选型</text>
+
+    <!-- Card 1 -->
+    <rect x="96" y="488" width="404" height="68" rx="12" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5"/>
+    <text x="116" y="516" class="rowHead" style="fill:#1e3a8a">① 多轮成功率与工具合规率</text>
+    <text x="116" y="540" class="stepSub" style="fill:#1d4ed8">真业务跑多轮，测乱传参和漏步骤比例</text>
+
+    <!-- Card 2 -->
+    <rect x="518" y="488" width="404" height="68" rx="12" fill="#fff7ed" stroke="#fb923c" stroke-width="1.5"/>
+    <text x="538" y="516" class="rowHead" style="fill:#9a3412">② 输出速度（吞吐延迟）</text>
+    <text x="538" y="540" class="stepSub" style="fill:#c2410c">20 轮交互每轮慢 2 秒，用户端到端多等 40 秒</text>
+
+    <!-- Card 3 -->
+    <rect x="940" y="488" width="404" height="68" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="960" y="516" class="rowHead" style="fill:#0f172a">③ 厂商限流与合规边界</text>
+    <text x="960" y="540" class="stepSub" style="fill:#475569">核查并发配额、缓存 TTL 与内容误拒策略</text>
+  </g>
+
+  <!-- Footer -->
+  <line x1="64" y1="596" x2="1376" y2="596" stroke="#dbe3ec"/>
+  <text x="64" y="624" class="footer">省钱铁律：把 80% 简单高频杂活分流给 Flash 模型，比抠主对话的几百个字省得多</text>
+  <text x="1376" y="624" text-anchor="end" class="mono">ROLE POINTERS · FLASH OFFLOADING · NO FLAGSHIP TAX</text>
+</svg>

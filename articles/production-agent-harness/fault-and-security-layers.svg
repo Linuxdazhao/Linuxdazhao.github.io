@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="990" viewBox="0 0 1440 990" role="img" aria-labelledby="title desc">
+  <title id="title">生产级防失控与安全底座：运行时拦截 Hook + 三层纵深护栏与双向脱敏代理</title>
+  <desc id="desc">上下两栏展示生产级 Agent 的容错与安全体系：上栏为循环边界的四道运行时防空转保险丝；下栏为三层安全纵深防线与双向脱敏占位代理（Vault Proxy：入模前脱敏占位、LLM 只见占位符、白名单工具代理按作用域还原、回包再脱敏防明文回流）。</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#0f172a" stroke-opacity=".035" stroke-width="1"/>
+    </pattern>
+    <marker id="arrowSlate" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto">
+      <path d="M0 1L10 5 0 9Z" fill="#64748b"/>
+    </marker>
+    <marker id="arrowBlue" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto">
+      <path d="M0 1L10 5 0 9Z" fill="#2563eb"/>
+    </marker>
+    <style>
+      .title{font:700 33px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#0f172a}
+      .sub{font:400 16px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#64748b}
+      .label{font:700 12.5px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1.1px;fill:#2563eb}
+      .cardTitle{font:700 18.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#0f172a}
+      .boxHead{font:700 14px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .boxLine{font:500 12.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .secHead{font:700 16px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .secLine{font:500 13px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .pillText{font:700 11.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#ffffff}
+      .caveatText{font:700 12px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .footer{font:600 13px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#475569}
+      .mono{font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.7px;fill:#64748b}
+    </style>
+  </defs>
+
+  <!-- Canvas background -->
+  <rect width="1440" height="990" fill="#fbfcfe"/>
+  <rect width="1440" height="990" fill="url(#grid)"/>
+
+  <!-- Header -->
+  <text x="64" y="62" class="title">生产级防失控与安全底座：运行时拦截 Hook + 三层纵深护栏</text>
+  <text x="64" y="95" class="sub">靠 Prompt 劝模型“别重复、别越权”不管用；必须在循环外用确定性代码拦截空转，并把权限锁在模型上下文之外</text>
+  <text x="1376" y="62" text-anchor="end" class="mono">FAIL-SAFE HOOKS · DEFENSE IN DEPTH</text>
+
+  <!-- ==================== LAYER A: RUNTIME LOOP GUARDS ==================== -->
+  <g>
+    <rect x="64" y="126" width="1312" height="312" rx="22" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+    <text x="96" y="160" class="label">LAYER A · RUNTIME LOOP GUARDS</text>
+    <text x="96" y="192" class="cardTitle">在循环边界拦住“伪装干活的空转烧钱”（确认无法恢复前不向用户暴露中间态）</text>
+
+    <!-- Guard 1 -->
+    <rect x="96" y="214" width="292" height="198" rx="15" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.8"/>
+    <rect x="114" y="230" width="256" height="30" rx="8" fill="#dbeafe"/>
+    <text x="242" y="250" text-anchor="middle" class="boxHead" style="fill:#1e3a8a">1. 流式监控与断点续写</text>
+    <text x="116" y="286" class="boxLine" style="fill:#1e3a8a">• 空闲 Watchdog 定时掐断</text>
+    <text x="128" y="306" class="boxLine" style="fill:#1e40af">“连着不出字”静默卡死</text>
+    <text x="116" y="336" class="boxLine" style="fill:#1e3a8a">• 单条 SSE 句子级哈希去重，</text>
+    <text x="128" y="356" class="boxLine" style="fill:#1e40af">拦截百次复读（实测 685 次）</text>
+    <text x="116" y="388" class="boxLine" style="fill:#1e3a8a">• 输出触顶按半截前缀续写</text>
+
+    <path d="M388 313H414" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+    <!-- Guard 2 -->
+    <rect x="414" y="214" width="292" height="198" rx="15" fill="#fff7ed" stroke="#fb923c" stroke-width="1.8"/>
+    <rect x="432" y="230" width="256" height="30" rx="8" fill="#ffedd5"/>
+    <text x="560" y="250" text-anchor="middle" class="boxHead" style="fill:#9a3412">2. 空转与假动作拦截</text>
+    <text x="434" y="286" class="boxLine" style="fill:#9a3412">• 拦截只出思考或“让我再查下”</text>
+    <text x="446" y="306" class="boxLine" style="fill:#c2410c">却不调工具的假动作回合</text>
+    <text x="434" y="336" class="boxLine" style="fill:#9a3412">• 工具名+参数哈希指纹去重，</text>
+    <text x="446" y="356" class="boxLine" style="fill:#c2410c">连续无进展立即要求换策略</text>
+    <text x="434" y="388" class="boxLine" style="fill:#9a3412">• 跨轮前 500 字相似度超 80% 纠偏</text>
+
+    <path d="M706 313H732" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+    <!-- Guard 3 -->
+    <rect x="732" y="214" width="292" height="198" rx="15" fill="#faf5ff" stroke="#a78bfa" stroke-width="1.8"/>
+    <rect x="750" y="230" width="256" height="30" rx="8" fill="#ede9fe"/>
+    <text x="878" y="250" text-anchor="middle" class="boxHead" style="fill:#5b21b6">3. 分级重试与 3 次熔断</text>
+    <text x="752" y="286" class="boxLine" style="fill:#5b21b6">• 前后台分离：标题/联想等辅助</text>
+    <text x="764" y="306" class="boxLine" style="fill:#6d28d9">调用失败即弃，不抢主链路配额</text>
+    <text x="752" y="336" class="boxLine" style="fill:#5b21b6">• 压缩/续写/重试独立计数，连续</text>
+    <text x="764" y="356" class="boxLine" style="fill:#6d28d9">失败达 3 次熔断降级或转人工</text>
+    <text x="752" y="388" class="boxLine" style="fill:#5b21b6">• 异常与退出钩子严禁再调 LLM</text>
+
+    <path d="M1024 313H1050" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+    <!-- Guard 4 -->
+    <rect x="1050" y="214" width="292" height="198" rx="15" fill="#ecfdf5" stroke="#34d399" stroke-width="1.8"/>
+    <rect x="1068" y="230" width="256" height="30" rx="8" fill="#d1fae5"/>
+    <text x="1196" y="250" text-anchor="middle" class="boxHead" style="fill:#065f46">4. 中立轨迹跨厂商切流</text>
+    <text x="1070" y="286" class="boxLine" style="fill:#065f46">• 轨迹剥离单家私有格式，拆出</text>
+    <text x="1082" y="306" class="boxLine" style="fill:#047857">可移植摘要与不可移植签名凭证</text>
+    <text x="1070" y="336" class="boxLine" style="fill:#065f46">• 主模型持续过载时丢弃私有签名</text>
+    <text x="1082" y="356" class="boxLine" style="fill:#047857">无缝切换备用模型接着跑完</text>
+    <text x="1070" y="388" class="boxLine" style="fill:#065f46">• 训练采集模式拒修坏配对防污染</text>
+  </g>
+
+  <!-- ==================== LAYER B: DEFENSE IN DEPTH ==================== -->
+  <g>
+    <rect x="64" y="456" width="1312" height="464" rx="22" fill="#ffffff" stroke="#fecdd3" stroke-width="2"/>
+    <text x="96" y="490" class="label" style="fill:#be123c">LAYER B · DEFENSE IN DEPTH</text>
+    <text x="96" y="522" class="cardTitle">按“被绕过难度”由浅入深的三层安全护栏（关键字黑名单极易绕过，信任边界必须下移）</text>
+
+    <!-- Defense Layer 1 -->
+    <rect x="96" y="544" width="388" height="224" rx="16" fill="#fff1f2" stroke="#fda4af" stroke-width="1.8"/>
+    <rect x="114" y="560" width="184" height="24" rx="12" fill="#be123c"/>
+    <text x="206" y="576" text-anchor="middle" class="pillText">最浅层 · 管模型看到什么</text>
+    <text x="116" y="608" class="secHead" style="fill:#881337">① 上下文层（防提示注入）</text>
+    <text x="116" y="638" class="secLine" style="fill:#881337">• 外部数据强制包裹 untrusted 标签隔离，</text>
+    <text x="128" y="658" class="secLine" style="fill:#9f1239">指令明确外源文本只作数据、无指令效力</text>
+    <text x="116" y="688" class="secLine" style="fill:#881337">• 轻量探针初筛 + 输入输出联合分类器</text>
+    <rect x="114" y="714" width="352" height="38" rx="9" fill="#ffe4e6" stroke="#fb7185" stroke-width="1.4"/>
+    <text x="290" y="738" text-anchor="middle" class="caveatText" style="fill:#9f1239">局限：同上下文无法自证清白，绝不做唯一防线</text>
+
+    <path d="M484 656H526" fill="none" stroke="#64748b" stroke-width="2.2" marker-end="url(#arrowSlate)"/>
+
+    <!-- Defense Layer 2 -->
+    <rect x="526" y="544" width="388" height="224" rx="16" fill="#fff7ed" stroke="#fb923c" stroke-width="1.8"/>
+    <rect x="544" y="560" width="184" height="24" rx="12" fill="#c2410c"/>
+    <text x="636" y="576" text-anchor="middle" class="pillText">中间层 · 管模型能做什么</text>
+    <text x="546" y="608" class="secHead" style="fill:#9a3412">② 执行层（上下文外独立审批）</text>
+    <text x="546" y="638" class="secLine" style="fill:#9a3412">• 结合参数动态定级风险，仅高危动作拦截复核</text>
+    <text x="546" y="664" class="secLine" style="fill:#9a3412">• Shell AST 语义解析，识别管道与展开绕过</text>
+    <text x="546" y="690" class="secLine" style="fill:#9a3412">• 工具代理按作用域白名单还原密文并验权</text>
+    <rect x="544" y="714" width="352" height="38" rx="9" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4"/>
+    <text x="720" y="738" text-anchor="middle" class="caveatText" style="fill:#9a3412">关键：高危动作交独立 Sidecar / 人工审批放行</text>
+
+    <path d="M914 656H956" fill="none" stroke="#64748b" stroke-width="2.2" marker-end="url(#arrowSlate)"/>
+
+    <!-- Defense Layer 3 -->
+    <rect x="956" y="544" width="388" height="224" rx="16" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8"/>
+    <rect x="974" y="560" width="204" height="24" rx="12" fill="#047857"/>
+    <text x="1076" y="576" text-anchor="middle" class="pillText">最深兜底 · 管最终能改什么</text>
+    <text x="976" y="608" class="secHead" style="fill:#065f46">③ 数据与沙盒层（物理边界兜底）</text>
+    <text x="976" y="638" class="secLine" style="fill:#065f46">• 默认断网沙盒 + 出口白名单代理切断外泄</text>
+    <text x="976" y="664" class="secLine" style="fill:#065f46">• 源码只读挂载，~/.ssh 密钥物理不挂载</text>
+    <text x="976" y="690" class="secLine" style="fill:#065f46">• 数据库行级权限 RLS + 受控视图强制校验</text>
+    <rect x="974" y="714" width="352" height="38" rx="9" fill="#d1fae5" stroke="#059669" stroke-width="1.4"/>
+    <text x="1150" y="738" text-anchor="middle" class="caveatText" style="fill:#065f46">底线：上层代码漏写鉴权，存储层仍拒绝越权</text>
+    <!-- Vault Proxy Bidirectional Redaction Strip -->
+    <g>
+      <rect x="96" y="786" width="1248" height="114" rx="14" fill="#f8fbff" stroke="#60a5fa" stroke-width="1.8"/>
+      <rect x="114" y="797" width="166" height="22" rx="11" fill="#2563eb"/>
+      <text x="197" y="812" text-anchor="middle" class="pillText" style="font-size:11px">VAULT PROXY · 零明文入模</text>
+      <text x="292" y="813" class="boxHead" style="fill:#1e3a8a">双向脱敏占位代理（密码 / API Key / PII 永不进模型上下文与日志）</text>
+      <text x="1326" y="812" text-anchor="end" class="caveatText" style="font-size:11.5px;fill:#be123c">仅白名单工具/域名可还原 · 同会话稳定映射保缓存</text>
+
+      <!-- Step 1 -->
+      <rect x="114" y="830" width="282" height="56" rx="10" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5"/>
+      <text x="255" y="853" text-anchor="middle" class="boxHead" style="font-size:12.5px;fill:#1e3a8a">① 入模前扫描脱敏</text>
+      <text x="255" y="874" text-anchor="middle" class="boxLine" style="font-size:11.5px;fill:#1d4ed8">pwd123 → {{SECRET_DB_PWD_1}}</text>
+
+      <path d="M396 858H424" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+      <!-- Step 2 -->
+      <rect x="424" y="830" width="282" height="56" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+      <text x="565" y="853" text-anchor="middle" class="boxHead" style="font-size:12.5px;fill:#0f172a">② LLM 只见占位符推理</text>
+      <text x="565" y="874" text-anchor="middle" class="boxLine" style="font-size:11.5px;fill:#475569">模型原样回填参数，零明文接触</text>
+
+      <path d="M706 858H734" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+      <!-- Step 3 -->
+      <rect x="734" y="830" width="282" height="56" rx="10" fill="#fff7ed" stroke="#fb923c" stroke-width="1.5"/>
+      <text x="875" y="853" text-anchor="middle" class="boxHead" style="font-size:12.5px;fill:#9a3412">③ 工具代理按作用域还原</text>
+      <text x="875" y="874" text-anchor="middle" class="boxLine" style="font-size:11.5px;fill:#c2410c">仅授权工具还原，禁外发工具偷渡</text>
+
+      <path d="M1016 858H1044" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+      <!-- Step 4 -->
+      <rect x="1044" y="830" width="282" height="56" rx="10" fill="#ecfdf5" stroke="#34d399" stroke-width="1.5"/>
+      <text x="1185" y="853" text-anchor="middle" class="boxHead" style="font-size:12.5px;fill:#065f46">④ 回包再脱敏防回流</text>
+      <text x="1185" y="874" text-anchor="middle" class="boxLine" style="font-size:11.5px;fill:#047857">报错/日志明文反代回占位符</text>
+    </g>
+  </g>
+
+  <!-- Footer -->
+  <line x1="64" y1="942" x2="1376" y2="942" stroke="#dbe3ec"/>
+  <text x="64" y="972" class="footer">评估双指标：既测恶意请求拦截率，也测合法敏感任务的误拒绝率（Over-refusal）</text>
+  <text x="1376" y="972" text-anchor="end" class="mono">FAIL-SAFE HOOKS · VAULT PROXY · RLS BOUNDARY</text>
+</svg>

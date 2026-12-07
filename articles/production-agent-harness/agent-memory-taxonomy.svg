@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="640" viewBox="0 0 1440 640" role="img" aria-labelledby="title desc">
+  <title id="title">四类 Agent 记忆分家：存什么、放哪里、什么时候清</title>
+  <desc id="desc">依据 CoALA 认知分类，将 Agent 记忆拆为工作记忆（单次会话、关窗即清）、语义记忆（长期偏好与事实）、情景记忆（历史任务与踩过的坑）以及程序记忆（CLAUDE.md、SKILL.md 与校验代码），底部强调固定规则不丢给长期记忆赌召回。</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#0f172a" stroke-opacity=".035" stroke-width="1"/>
+    </pattern>
+    <style>
+      .title{font:700 33px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#0f172a}
+      .sub{font:400 16px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#64748b}
+      .labelBlue{font:700 12.5px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1.1px;fill:#2563eb}
+      .cardTitle{font:700 17.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#0f172a}
+      .tierTag{font:700 12px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .tierHead{font:700 18px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .itemHead{font:700 12.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .itemBody{font:500 12px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .bottomPill{font:700 12px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .footer{font:600 13px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#475569}
+      .mono{font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.7px;fill:#64748b}
+    </style>
+  </defs>
+
+  <!-- Canvas background -->
+  <rect width="1440" height="640" fill="#fbfcfe"/>
+  <rect width="1440" height="640" fill="url(#grid)"/>
+
+  <!-- Header -->
+  <text x="64" y="62" class="title">四类 Agent 记忆分家：存什么、放哪里、什么时候清</text>
+  <text x="64" y="95" class="sub">原始带时间戳的历史绝不能丢（防抽摘要丢证的 Memory Tax）；在此基础上按用途和生命周期把记忆分四层</text>
+  <text x="1376" y="62" text-anchor="end" class="mono">MEMORY TAXONOMY · COALA IN PRODUCTION</text>
+
+  <!-- ==================== MAIN PANEL ==================== -->
+  <g>
+    <rect x="64" y="124" width="1312" height="450" rx="22" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <text x="96" y="155" class="labelBlue">COGNITIVE TIERS · WORKING, SEMANTIC, EPISODIC &amp; PROCEDURAL</text>
+    <text x="96" y="183" class="cardTitle">按用途和生命周期分家：哪些只留本轮，哪些跨会话长期维护</text>
+
+    <!-- Scope Strip -->
+    <rect x="96" y="198" width="292" height="30" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+    <text x="242" y="218" text-anchor="middle" style="font:700 12px -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;fill:#1e40af">单次会话内 · 短期（关窗即清）</text>
+
+    <rect x="414" y="198" width="930" height="30" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2"/>
+    <text x="879" y="218" text-anchor="middle" style="font:700 12px -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;fill:#065f46">跨会话持久化 · 长期记忆与沉淀规范（随业务更新或按规清理）</text>
+
+    <!-- Tier 1: Working Memory -->
+    <rect x="96" y="244" width="292" height="242" rx="14" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.8"/>
+    <rect x="114" y="260" width="96" height="24" rx="6" fill="#2563eb"/>
+    <text x="162" y="276" text-anchor="middle" class="tierTag" style="fill:#ffffff">1 · 工作记忆</text>
+    <rect x="268" y="260" width="102" height="24" rx="6" fill="#dbeafe"/>
+    <text x="319" y="276" text-anchor="middle" class="tierTag" style="fill:#1e40af">Working</text>
+    <text x="114" y="312" class="tierHead" style="fill:#1e3a8a">当前会话实时状态</text>
+    <text x="114" y="344" class="itemHead" style="fill:#1d4ed8">管什么：本轮推理与临时进度</text>
+    <text x="114" y="370" class="itemBody" style="fill:#334155">放哪里：消息窗 + 状态栏（二章）</text>
+    <text x="114" y="396" class="itemBody" style="fill:#475569">例：刚查的报错、当前 TODO</text>
+    <rect x="114" y="432" width="256" height="36" rx="9" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
+    <text x="242" y="454" text-anchor="middle" class="bottomPill" style="fill:#1e3a8a">关窗即清 · 满 80% 追尾压缩</text>
+
+    <!-- Tier 2: Semantic Memory -->
+    <rect x="414" y="244" width="292" height="242" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="1.8"/>
+    <rect x="432" y="260" width="96" height="24" rx="6" fill="#059669"/>
+    <text x="480" y="276" text-anchor="middle" class="tierTag" style="fill:#ffffff">2 · 语义记忆</text>
+    <rect x="586" y="260" width="102" height="24" rx="6" fill="#d1fae5"/>
+    <text x="637" y="276" text-anchor="middle" class="tierTag" style="fill:#065f46">记“是什么”</text>
+    <text x="432" y="312" class="tierHead" style="fill:#065f46">偏好与客观事实</text>
+    <text x="432" y="344" class="itemHead" style="fill:#047857">管什么：长期有效的偏好与配置</text>
+    <text x="432" y="370" class="itemBody" style="fill:#334155">放哪里：MEMORY.md / 图谱事实库</text>
+    <text x="432" y="396" class="itemBody" style="fill:#475569">例：偏好 TypeScript、财年 4 月起</text>
+    <rect x="432" y="432" width="256" height="36" rx="9" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.2"/>
+    <text x="560" y="454" text-anchor="middle" class="bottomPill" style="fill:#065f46">事实变更时覆盖或标失效</text>
+
+    <!-- Tier 3: Episodic Memory -->
+    <rect x="732" y="244" width="292" height="242" rx="14" fill="#fff7ed" stroke="#fb923c" stroke-width="1.8"/>
+    <rect x="750" y="260" width="96" height="24" rx="6" fill="#ea580c"/>
+    <text x="798" y="276" text-anchor="middle" class="tierTag" style="fill:#ffffff">3 · 情景记忆</text>
+    <rect x="900" y="260" width="106" height="24" rx="6" fill="#ffedd5"/>
+    <text x="953" y="276" text-anchor="middle" class="tierTag" style="fill:#9a3412">记“发生过啥”</text>
+    <text x="750" y="312" class="tierHead" style="fill:#9a3412">任务经历与踩坑录</text>
+    <text x="750" y="344" class="itemHead" style="fill:#c2410c">管什么：历史决策与试错死胡同</text>
+    <text x="750" y="370" class="itemBody" style="fill:#334155">放哪里：带时间戳原始会话与复盘</text>
+    <text x="750" y="396" class="itemBody" style="fill:#475569">例：方案 A 因库冲突失败（防重踩）</text>
+    <rect x="750" y="432" width="256" height="36" rx="9" fill="#ffffff" stroke="#fdba74" stroke-width="1.2"/>
+    <text x="878" y="454" text-anchor="middle" class="bottomPill" style="fill:#9a3412">原文永久留底 · 按需溯源</text>
+
+    <!-- Tier 4: Procedural Memory -->
+    <rect x="1050" y="244" width="292" height="242" rx="14" fill="#faf5ff" stroke="#a78bfa" stroke-width="1.8"/>
+    <rect x="1068" y="260" width="96" height="24" rx="6" fill="#7c3aed"/>
+    <text x="1116" y="276" text-anchor="middle" class="tierTag" style="fill:#ffffff">4 · 程序记忆</text>
+    <rect x="1222" y="260" width="102" height="24" rx="6" fill="#ede9fe"/>
+    <text x="1273" y="276" text-anchor="middle" class="tierTag" style="fill:#5b21b6">记“怎么做”</text>
+    <text x="1068" y="312" class="tierHead" style="fill:#5b21b6">固定流程与红线</text>
+    <text x="1068" y="344" class="itemHead" style="fill:#6d28d9">管什么：通用 SOP 与硬校验门禁</text>
+    <text x="1068" y="370" class="itemBody" style="fill:#334155">放哪里：CLAUDE.md / SKILL / CI</text>
+    <text x="1068" y="396" class="itemBody" style="fill:#475569">例：发版步骤、禁改 migrations/</text>
+    <rect x="1068" y="432" width="256" height="36" rx="9" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.2"/>
+    <text x="1196" y="454" text-anchor="middle" class="bottomPill" style="fill:#5b21b6">版本受控 · 100% 确定执行</text>
+
+    <!-- Bottom Dark Iron Rule Banner -->
+    <rect x="96" y="506" width="1248" height="48" rx="12" fill="#0f172a"/>
+    <text x="720" y="535" text-anchor="middle" style="font:700 14px -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;fill:#f8fafc">第一性原理：原始带时间戳历史是真值底座，绝不因摘要丢原文；固定规矩写进规范代码，动态事实才进记忆层</text>
+  </g>
+
+  <!-- Footer -->
+  <line x1="64" y1="596" x2="1376" y2="596" stroke="#dbe3ec"/>
+  <text x="64" y="624" class="footer">核心分工：盲目抽原子事实反交 Memory Tax（实测掉 19.62 分）；先守住原始历史，再分层治理</text>
+  <text x="1376" y="624" text-anchor="end" class="mono">WORKING · SEMANTIC · EPISODIC · PROCEDURAL</text>
+</svg>

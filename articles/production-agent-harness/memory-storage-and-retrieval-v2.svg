@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="634" viewBox="0 0 1440 634" role="img" aria-labelledby="title desc">
+  <title id="title">记忆的存与读：双层存储与四级防污染检索漏斗</title>
+  <desc id="desc">上栏展示双层存储：顶层 MEMORY.md 薄目录与编译视图负责导航省 Token，按 session / message 指针下钻到底层不可变原始历史，底层用 grep / SQLite FTS5 直查；中小规模到此为止，规模化上向量后进入下栏。下栏展示四级防污染检索漏斗：前置硬过滤、BM25 加向量混合粗召、Cross-Encoder 精排加门槛允许空召回、由 Agent 按需调用且结果经 tool_result 追尾入窗。</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#0f172a" stroke-opacity=".035" stroke-width="1"/>
+    </pattern>
+    <marker id="arrowGreen" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto">
+      <path d="M0 1L10 5 0 9Z" fill="#059669"/>
+    </marker>
+    <marker id="arrowBlue" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto">
+      <path d="M0 1L10 5 0 9Z" fill="#2563eb"/>
+    </marker>
+    <style>
+      .title{font:700 33px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#0f172a}
+      .sub{font:400 16px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#64748b}
+      .labelBlue{font:700 12.5px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1.1px;fill:#2563eb}
+      .labelGreen{font:700 12.5px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1.1px;fill:#059669}
+      .cardTitle{font:700 17px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#0f172a}
+      .boxHead{font:700 14px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .boxSub{font:500 12px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#334155}
+      .stageHead{font:700 14px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .stageSub{font:500 12px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .stagePill{font:700 11.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .arrowLabel{font:700 11.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#1d4ed8}
+      .mono{font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.7px;fill:#64748b}
+    </style>
+  </defs>
+
+  <!-- Canvas background -->
+  <rect width="1440" height="634" fill="#fbfcfe"/>
+  <rect width="1440" height="634" fill="url(#grid)"/>
+
+  <!-- Header -->
+  <text x="64" y="62" class="title">记忆的存与读：原文兜底、薄索引导航、漏斗检索</text>
+  <text x="64" y="95" class="sub">底层原文保准确，顶层视图省 Token；规模化上向量后检索必须过四级漏斗，结果只走 tool_result 追尾，不破 KV Cache</text>
+  <text x="1376" y="62" text-anchor="end" class="mono">STORE &amp; RETRIEVE · RAW TRUTH + FUNNEL</text>
+
+  <!-- ==================== TOP PANEL: TWO-LAYER STORAGE ==================== -->
+  <g>
+    <rect x="64" y="124" width="1312" height="216" rx="20" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+    <text x="96" y="154" class="labelBlue">STORE · TWO-LAYER MEMORY</text>
+    <text x="96" y="182" class="cardTitle">存：顶层薄索引先导航，按指针下钻底层原文</text>
+
+    <!-- Top layer -->
+    <rect x="96" y="200" width="400" height="118" rx="13" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.6"/>
+    <text x="114" y="228" class="boxHead" style="fill:#1e3a8a">顶层 · MEMORY.md 薄目录 + 编译视图</text>
+    <text x="114" y="256" class="boxSub">开局冻结进静态前缀（百来行以内）</text>
+    <text x="114" y="277" class="boxSub">先导航剪枝、少读废话 —— 省 Token，不是更准</text>
+    <text x="114" y="302" class="boxSub" style="font-weight:700;fill:#1d4ed8">每条结论挂 session / message 指针</text>
+
+    <path d="M496 259H526" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+    <text x="512" y="246" text-anchor="middle" class="arrowLabel">下钻</text>
+
+    <!-- Bottom layer -->
+    <rect x="528" y="200" width="400" height="118" rx="13" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.6"/>
+    <text x="546" y="228" class="boxHead" style="fill:#0f172a">底层 · 不可变原始历史（真值底座）</text>
+    <text x="546" y="256" class="boxSub">只增不改、带时间戳的完整会话记录</text>
+    <text x="546" y="277" class="boxSub">grep / SQLite FTS5 / 沙盒脚本直查</text>
+    <text x="546" y="302" class="boxSub" style="font-weight:700;fill:#334155">后台整合只产视图，永不覆盖或删除原文</text>
+
+    <!-- Scale boundary -->
+    <rect x="960" y="200" width="384" height="118" rx="13" fill="#fffbeb" stroke="#fbbf24" stroke-width="1.6"/>
+    <text x="978" y="228" class="boxHead" style="fill:#92400e">规模分界：什么时候需要下面的漏斗</text>
+    <text x="978" y="256" class="boxSub">单用户 / 中小规模：到这里就够，零运维</text>
+    <text x="978" y="277" class="boxSub">多租户 · 海量历史 · 需要语义召回：</text>
+    <text x="978" y="302" class="boxSub" style="font-weight:700;fill:#b45309">上 Mem0 / Zep / 向量库 → 必须走下方漏斗 ↓</text>
+  </g>
+
+  <!-- ==================== BOTTOM PANEL: FOUR-STAGE FUNNEL ==================== -->
+  <g>
+    <rect x="64" y="364" width="1312" height="242" rx="20" fill="#ffffff" stroke="#a7f3d0" stroke-width="2"/>
+    <text x="96" y="394" class="labelGreen">RETRIEVE · FOUR-STAGE ANTI-POLLUTION FUNNEL</text>
+    <text x="96" y="422" class="cardTitle">读：四级防污染检索漏斗 —— 宁缺毋滥，结果追尾入窗</text>
+
+    <!-- Stage 1 -->
+    <rect x="96" y="444" width="288" height="140" rx="14" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.8"/>
+    <text x="240" y="473" text-anchor="middle" class="stageHead" style="fill:#1e3a8a">① 前置硬过滤（Pre-filter）</text>
+    <text x="240" y="499" text-anchor="middle" class="stageSub" style="fill:#334155">先按 user / project / active</text>
+    <text x="240" y="519" text-anchor="middle" class="stageSub" style="fill:#334155">与时间窗锁死范围，再算检索</text>
+    <rect x="114" y="538" width="252" height="32" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
+    <text x="240" y="558" text-anchor="middle" class="stagePill" style="fill:#1e40af">物理堵死串台与过期旧账</text>
+
+    <path d="M384 514H412" fill="none" stroke="#059669" stroke-width="2.2" marker-end="url(#arrowGreen)"/>
+
+    <!-- Stage 2 -->
+    <rect x="414" y="444" width="288" height="140" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.8"/>
+    <text x="558" y="473" text-anchor="middle" class="stageHead" style="fill:#0f172a">② 混合粗召（Top-20）</text>
+    <text x="558" y="499" text-anchor="middle" class="stageSub" style="fill:#334155">BM25 精准词 + 向量语义双召</text>
+    <text x="558" y="519" text-anchor="middle" class="stageSub" style="fill:#334155">BM25 直接复用底层 FTS5 索引</text>
+    <rect x="432" y="538" width="252" height="32" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="558" y="558" text-anchor="middle" class="stagePill" style="fill:#334155">保住报错码、专名与否定词</text>
+
+    <path d="M702 514H730" fill="none" stroke="#059669" stroke-width="2.2" marker-end="url(#arrowGreen)"/>
+
+    <!-- Stage 3 -->
+    <rect x="732" y="444" width="288" height="140" rx="14" fill="#fff7ed" stroke="#fb923c" stroke-width="1.8"/>
+    <text x="876" y="473" text-anchor="middle" class="stageHead" style="fill:#9a3412">③ 精排 + 门槛（可为空）</text>
+    <text x="876" y="499" text-anchor="middle" class="stageSub" style="fill:#334155">Cross-Encoder 逐条精排 Top-3</text>
+    <text x="876" y="519" text-anchor="middle" class="stageSub" style="fill:#334155">低于置信度门槛直接返回空</text>
+    <rect x="750" y="538" width="252" height="32" rx="8" fill="#ffffff" stroke="#fdba74" stroke-width="1.2"/>
+    <text x="876" y="558" text-anchor="middle" class="stagePill" style="fill:#c2410c">空召回远胜脏召回</text>
+
+    <path d="M1020 514H1048" fill="none" stroke="#059669" stroke-width="2.2" marker-end="url(#arrowGreen)"/>
+
+    <!-- Stage 4 -->
+    <rect x="1050" y="444" width="294" height="140" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="1.8"/>
+    <text x="1197" y="473" text-anchor="middle" class="stageHead" style="fill:#065f46">④ Agent 按需查 + 追尾注入</text>
+    <text x="1197" y="499" text-anchor="middle" class="stageSub" style="fill:#334155">不再每轮自动往头部强塞</text>
+    <text x="1197" y="519" text-anchor="middle" class="stageSub" style="fill:#334155">结果经 tool_result 追尾进窗</text>
+    <rect x="1068" y="538" width="258" height="32" rx="8" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.2"/>
+    <text x="1197" y="558" text-anchor="middle" class="stagePill" style="fill:#047857">零被动污染 · 保 KV Cache</text>
+  </g>
+</svg>

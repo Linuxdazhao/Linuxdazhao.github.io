@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="724" viewBox="0 0 1440 724" role="img" aria-labelledby="title desc">
+  <title id="title">Agent 工具体系收敛：四类标准形态与选型边界</title>
+  <desc id="desc">上半部分对比四类主流工具形态（内置工具、Skill + CLI、MCP 协议、A2A）的上下文开销、核心优势与适用边界；下半部分强调锁死头部 tools=[] 并按需加载扩展能力的挂载铁律。</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#0f172a" stroke-opacity=".035" stroke-width="1"/>
+    </pattern>
+    <style>
+      .title{font:700 33px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#0f172a}
+      .sub{font:400 16px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#64748b}
+      .label{font:700 12.5px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1.1px;fill:#2563eb}
+      .cardTitle{font:700 19px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#0f172a}
+      .pillText{font:700 11.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#ffffff}
+      .codeBoxText{font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace}
+      .metaTitle{font:700 13px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#0f172a}
+      .metaDesc{font:500 12.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#475569}
+      .ruleTitle{font:700 15px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .ruleSub{font:500 12.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .mono{font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.7px;fill:#64748b}
+    </style>
+  </defs>
+
+  <!-- Canvas background -->
+  <rect width="1440" height="724" fill="#fbfcfe"/>
+  <rect width="1440" height="724" fill="url(#grid)"/>
+
+  <!-- Header -->
+  <text x="64" y="60" class="title">Agent 工具体系收敛：四类标准形态与选型边界</text>
+  <text x="64" y="92" class="sub">按“上下文开销、凭据隔离边界与协作粒度”分层组合，严禁把上百个工具全塞进头部 tools=[]</text>
+  <text x="1376" y="60" text-anchor="end" class="mono">BUILT-IN · SKILL+CLI · MCP · A2A</text>
+
+  <!-- ==================== TOP ROW: 4 TOOL TYPES ==================== -->
+  <!-- Card 1: Built-in -->
+  <g>
+    <rect x="64" y="128" width="308" height="392" rx="20" fill="#ffffff" stroke="#60a5fa" stroke-width="2"/>
+    <text x="86" y="168" class="cardTitle" style="fill:#1e3a8a">① 内置工具（Built-in）</text>
+    <rect x="86" y="186" width="166" height="24" rx="12" fill="#2563eb"/>
+    <text x="169" y="202" text-anchor="middle" class="pillText">常驻底座 · 严控在 5～7 个</text>
+
+    <rect x="86" y="224" width="264" height="46" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3"/>
+    <text x="218" y="252" text-anchor="middle" class="codeBoxText" style="fill:#1d4ed8">Read / Edit / Grep / Glob / Bash</text>
+
+    <text x="86" y="302" class="metaTitle" style="fill:#1e40af">上下文开销</text>
+    <text x="86" y="324" class="metaDesc">极低，跨会话 100% 共享前缀缓存</text>
+    <line x1="86" y1="342" x2="350" y2="342" stroke="#e2e8f0" stroke-width="1.2"/>
+
+    <text x="86" y="368" class="metaTitle" style="fill:#1e40af">核心优势</text>
+    <text x="86" y="390" class="metaDesc">顺应模型训练分布，零学习成本</text>
+    <line x1="86" y1="408" x2="350" y2="408" stroke="#e2e8f0" stroke-width="1.2"/>
+
+    <text x="86" y="434" class="metaTitle" style="fill:#1e40af">适用边界</text>
+    <text x="86" y="456" class="metaDesc">文件读写、代码检索、本地命令执行</text>
+    <text x="86" y="478" class="metaDesc">所有通用与业务 Agent 的最小底座</text>
+  </g>
+
+  <!-- Card 2: Skill + CLI -->
+  <g>
+    <rect x="398" y="128" width="308" height="392" rx="20" fill="#ffffff" stroke="#34d399" stroke-width="2"/>
+    <text x="420" y="168" class="cardTitle" style="fill:#065f46">② Skill + CLI</text>
+    <rect x="420" y="186" width="166" height="24" rx="12" fill="#10b981"/>
+    <text x="503" y="202" text-anchor="middle" class="pillText">轻量扩展 · 内部工具首选</text>
+
+    <rect x="420" y="224" width="264" height="46" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.3"/>
+    <text x="552" y="252" text-anchor="middle" class="codeBoxText" style="fill:#047857">gh / psql / 业务 CLI + SKILL.md</text>
+
+    <text x="420" y="302" class="metaTitle" style="fill:#047857">上下文开销</text>
+    <text x="420" y="324" class="metaDesc">按需追尾，零常驻 Schema 税</text>
+    <line x1="420" y1="342" x2="684" y2="342" stroke="#e2e8f0" stroke-width="1.2"/>
+
+    <text x="420" y="368" class="metaTitle" style="fill:#047857">核心优势</text>
+    <text x="420" y="390" class="metaDesc">经由常驻 Bash 执行，升级只改文档</text>
+    <line x1="420" y1="408" x2="684" y2="408" stroke="#e2e8f0" stroke-width="1.2"/>
+
+    <text x="420" y="434" class="metaTitle" style="fill:#047857">适用边界</text>
+    <text x="420" y="456" class="metaDesc">研发运维工具链、内部系统标准操作</text>
+    <text x="420" y="478" class="metaDesc">需配套命令沙盒，防任意命令越权</text>
+  </g>
+
+  <!-- Card 3: MCP -->
+  <g>
+    <rect x="732" y="128" width="308" height="392" rx="20" fill="#ffffff" stroke="#fb923c" stroke-width="2"/>
+    <text x="754" y="168" class="cardTitle" style="fill:#9a3412">③ MCP 协议</text>
+    <rect x="754" y="186" width="150" height="24" rx="12" fill="#ea580c"/>
+    <text x="829" y="202" text-anchor="middle" class="pillText">跨系统受管连接</text>
+
+    <rect x="754" y="224" width="264" height="46" rx="10" fill="#fff7ed" stroke="#fdba74" stroke-width="1.3"/>
+    <text x="886" y="252" text-anchor="middle" class="metaDesc" style="font-weight:600;fill:#c2410c">远程 SaaS / 多租户受控数据源</text>
+
+    <text x="754" y="302" class="metaTitle" style="fill:#c2410c">上下文开销</text>
+    <text x="754" y="324" class="metaDesc">全量常驻极重，须配按需发现</text>
+    <line x1="754" y1="342" x2="1018" y2="342" stroke="#e2e8f0" stroke-width="1.2"/>
+
+    <text x="754" y="368" class="metaTitle" style="fill:#c2410c">核心优势</text>
+    <text x="754" y="390" class="metaDesc">服务端独立托管 OAuth 与细粒度鉴权</text>
+    <line x1="754" y1="408" x2="1018" y2="408" stroke="#e2e8f0" stroke-width="1.2"/>
+
+    <text x="754" y="434" class="metaTitle" style="fill:#c2410c">适用边界</text>
+    <text x="754" y="456" class="metaDesc">需要严格凭据隔离的第三方 SaaS</text>
+    <text x="754" y="478" class="metaDesc">或跨租户审计的企业核心数据连接</text>
+  </g>
+
+  <!-- Card 4: A2A -->
+  <g>
+    <rect x="1066" y="128" width="308" height="392" rx="20" fill="#ffffff" stroke="#a78bfa" stroke-width="2"/>
+    <text x="1088" y="168" class="cardTitle" style="fill:#5b21b6">④ A2A（Agent-to-Agent）</text>
+    <rect x="1088" y="186" width="170" height="24" rx="12" fill="#7c3aed"/>
+    <text x="1173" y="202" text-anchor="middle" class="pillText">跨团队 / 跨领域整包委托</text>
+
+    <rect x="1088" y="224" width="264" height="46" rx="10" fill="#faf5ff" stroke="#c4b5fd" stroke-width="1.3"/>
+    <text x="1220" y="252" text-anchor="middle" class="metaDesc" style="font-weight:600;fill:#6d28d9">Agent Card 发现 + 任务状态流转</text>
+
+    <text x="1088" y="302" class="metaTitle" style="fill:#6d28d9">上下文开销</text>
+    <text x="1088" y="324" class="metaDesc">只传目标与结论，彻底隔离过程</text>
+    <line x1="1088" y1="342" x2="1352" y2="342" stroke="#e2e8f0" stroke-width="1.2"/>
+
+    <text x="1088" y="368" class="metaTitle" style="fill:#6d28d9">核心优势</text>
+    <text x="1088" y="390" class="metaDesc">屏蔽对端海量底层碎接口与复杂状态</text>
+    <line x1="1088" y1="408" x2="1352" y2="408" stroke="#e2e8f0" stroke-width="1.2"/>
+
+    <text x="1088" y="434" class="metaTitle" style="fill:#6d28d9">适用边界</text>
+    <text x="1088" y="456" class="metaDesc">跨部门业务协同、多步专业代理任务</text>
+    <text x="1088" y="478" class="metaDesc">不宜用于简单单步查询（延迟高）</text>
+  </g>
+
+  <!-- ==================== BOTTOM GUARDRAIL BAND ==================== -->
+  <g>
+    <rect x="64" y="540" width="1310" height="156" rx="18" fill="#ffffff" stroke="#dbe3ec" stroke-width="2"/>
+    <text x="92" y="570" class="label">CACHE-SAFE MOUNTING RULE · 挂载铁律：锁死头部 tools=[]，按需加载扩展能力</text>
+
+    <rect x="92" y="586" width="610" height="88" rx="12" fill="#fff1f2" stroke="#fda4af" stroke-width="1.5"/>
+    <text x="114" y="618" class="ruleTitle" style="fill:#be123c">✗ 开局全量常驻所有 MCP 工具</text>
+    <text x="114" y="648" class="ruleSub" style="fill:#881337">5 个服务 58 个工具，开口前先烧约 55K Token；Opus 4 准确率仅 49%；增删列表即击穿缓存</text>
+
+    <rect x="722" y="586" width="624" height="88" rx="12" fill="#ecfdf5" stroke="#34d399" stroke-width="1.6"/>
+    <text x="744" y="618" class="ruleTitle" style="fill:#065f46">✓ 头部锁死 5～7 个内置工具 + CLI/Skill 或延迟发现（discover / defer_loading）</text>
+    <text x="744" y="648" class="ruleSub" style="fill:#047857">保住前缀缓存；工具定义开销减少约 85%；Opus 4 准确率升至 74%，Opus 4.5 升至 88.1%</text>
+  </g>
+</svg>

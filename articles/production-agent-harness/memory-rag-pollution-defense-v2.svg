@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="634" viewBox="0 0 1440 634" role="img" aria-labelledby="title desc">
+  <title id="title">防住 RAG 向量召回污染：四大坑与四级防污染检索漏斗</title>
+  <desc id="desc">上栏总结朴素向量 RAG 记忆越查越蠢的四大污染源：硬凑 Top-K 塞废话、语义漂移与否定盲区、先召回再后过滤导致串台、每轮被动往头部硬插击穿缓存；下栏展示四级防污染检索漏斗：前置硬过滤、BM25加向量混合粗召、Cross-Encoder 精排加门槛允许空召回、改主动按需查询且追尾注入。</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#0f172a" stroke-opacity=".035" stroke-width="1"/>
+    </pattern>
+    <marker id="arrowGreen" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto">
+      <path d="M0 1L10 5 0 9Z" fill="#059669"/>
+    </marker>
+    <style>
+      .title{font:700 33px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#0f172a}
+      .sub{font:400 16px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#64748b}
+      .labelRose{font:700 12.5px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1.1px;fill:#be123c}
+      .labelGreen{font:700 12.5px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1.1px;fill:#059669}
+      .cardTitle{font:700 17px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#0f172a}
+      .badHead{font:700 14px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .badSub{font:500 12px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .stageHead{font:700 14px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .stageSub{font:500 12px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .stagePill{font:700 11.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .mono{font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.7px;fill:#64748b}
+    </style>
+  </defs>
+
+  <!-- Canvas background -->
+  <rect width="1440" height="634" fill="#fbfcfe"/>
+  <rect width="1440" height="634" fill="url(#grid)"/>
+
+  <!-- Header -->
+  <text x="64" y="62" class="title">防住 RAG 向量召回污染：四大坑与四级防污染检索漏斗</text>
+  <text x="64" y="95" class="sub">向量相似不等于逻辑相关；盲目每轮强塞 Top-K 旧记忆，既会带偏推理、制造幻觉，还会每轮击穿 KV Cache</text>
+  <text x="1376" y="62" text-anchor="end" class="mono">ANTI-POLLUTION · PRECISION RETRIEVAL FUNNEL</text>
+
+  <!-- ==================== TOP PANEL: FOUR POLLUTION VECTORS ==================== -->
+  <g>
+    <rect x="64" y="124" width="1312" height="222" rx="20" fill="#ffffff" stroke="#fecdd3" stroke-width="2"/>
+    <text x="96" y="154" class="labelRose">WHY NAIVE VECTOR RAG BREAKS · FOUR POLLUTION VECTORS</text>
+    <text x="96" y="182" class="cardTitle">为什么朴素向量 RAG 记忆会“越查越蠢”：四大典型污染源</text>
+
+    <!-- Bad 1 -->
+    <rect x="96" y="200" width="294" height="124" rx="13" fill="#fff1f2" stroke="#fda4af" stroke-width="1.6"/>
+    <text x="114" y="229" class="badHead" style="fill:#be123c">① 硬凑 Top-K 塞废话</text>
+    <text x="114" y="259" class="badSub" style="fill:#334155">库里根本没答案时，仍硬凑</text>
+    <text x="114" y="280" class="badSub" style="fill:#334155">5 条“最像”的无关旧聊塞进窗</text>
+    <text x="114" y="307" class="badSub" style="font-weight:700;fill:#9f1239">后果：噪音当背景，带偏主推理</text>
+
+    <!-- Bad 2 -->
+    <rect x="414" y="200" width="294" height="124" rx="13" fill="#fff7ed" stroke="#fb923c" stroke-width="1.6"/>
+    <text x="432" y="229" class="badHead" style="fill:#9a3412">② 语义漂移与否定盲区</text>
+    <text x="432" y="259" class="badSub" style="fill:#334155">向量分不清“用 npm”与“严禁用</text>
+    <text x="432" y="280" class="badSub" style="fill:#334155">npm”，也易把旧方案和相似报错混召</text>
+    <text x="432" y="307" class="badSub" style="font-weight:700;fill:#c2410c">后果：照抄过时经验甚至反向操作</text>
+
+    <!-- Bad 3 -->
+    <rect x="732" y="200" width="294" height="124" rx="13" fill="#fff7ed" stroke="#fb923c" stroke-width="1.6"/>
+    <text x="750" y="229" class="badHead" style="fill:#9a3412">③ 跨人 / 跨项目串台</text>
+    <text x="750" y="259" class="badSub" style="fill:#334155">先全库算完相似度再事后过滤，</text>
+    <text x="750" y="280" class="badSub" style="fill:#334155">容易把 A 项目规范或他人隐私召出</text>
+    <text x="750" y="307" class="badSub" style="font-weight:700;fill:#c2410c">后果：条件错配且触发数据越权风险</text>
+
+    <!-- Bad 4 -->
+    <rect x="1050" y="200" width="294" height="124" rx="13" fill="#fff1f2" stroke="#fda4af" stroke-width="1.6"/>
+    <text x="1068" y="229" class="badHead" style="fill:#be123c">④ 每轮被动硬插头部</text>
+    <text x="1068" y="259" class="badSub" style="fill:#334155">每发一句就自动 RAG 改写开头</text>
+    <text x="1068" y="280" class="badSub" style="fill:#334155">提示词，既持续灌入低质旧账</text>
+    <text x="1068" y="307" class="badSub" style="font-weight:700;fill:#9f1239">后果：每轮直接击穿 KV Cache</text>
+  </g>
+
+  <!-- ==================== BOTTOM PANEL: FOUR-STAGE DEFENSE FUNNEL ==================== -->
+  <g>
+    <rect x="64" y="368" width="1312" height="238" rx="20" fill="#ffffff" stroke="#a7f3d0" stroke-width="2"/>
+    <text x="96" y="398" class="labelGreen">DEFENSE PIPELINE · FOUR-STAGE PRECISION RETRIEVAL FUNNEL</text>
+    <text x="96" y="426" class="cardTitle">四级防污染检索漏斗：宁缺毋滥，只放行干净且确认相关的记忆</text>
+
+    <!-- Stage 1 -->
+    <rect x="96" y="446" width="288" height="140" rx="14" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.8"/>
+    <text x="240" y="475" text-anchor="middle" class="stageHead" style="fill:#1e3a8a">① 前置硬过滤（Pre-filter）</text>
+    <text x="240" y="501" text-anchor="middle" class="stageSub" style="fill:#334155">先按 user / project / active</text>
+    <text x="240" y="521" text-anchor="middle" class="stageSub" style="fill:#334155">与时间窗锁死范围，再算检索</text>
+    <rect x="114" y="540" width="252" height="32" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
+    <text x="240" y="560" text-anchor="middle" class="stagePill" style="fill:#1e40af">物理堵死串台与过期旧账</text>
+
+    <path d="M384 516H412" fill="none" stroke="#059669" stroke-width="2.2" marker-end="url(#arrowGreen)"/>
+
+    <!-- Stage 2 -->
+    <rect x="414" y="446" width="288" height="140" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.8"/>
+    <text x="558" y="475" text-anchor="middle" class="stageHead" style="fill:#0f172a">② 混合粗召（Top-20）</text>
+    <text x="558" y="501" text-anchor="middle" class="stageSub" style="fill:#334155">BM25 精准词 + 向量语义双召</text>
+    <text x="558" y="521" text-anchor="middle" class="stageSub" style="fill:#334155">合并去重，保住报错码与专名</text>
+    <rect x="432" y="540" width="252" height="32" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="558" y="560" text-anchor="middle" class="stagePill" style="fill:#334155">补齐向量否定与字面盲区</text>
+
+    <path d="M702 516H730" fill="none" stroke="#059669" stroke-width="2.2" marker-end="url(#arrowGreen)"/>
+
+    <!-- Stage 3 -->
+    <rect x="732" y="446" width="288" height="140" rx="14" fill="#fff7ed" stroke="#fb923c" stroke-width="1.8"/>
+    <text x="876" y="475" text-anchor="middle" class="stageHead" style="fill:#9a3412">③ 精排 + 门槛（可为空）</text>
+    <text x="876" y="501" text-anchor="middle" class="stageSub" style="fill:#334155">Cross-Encoder 逐条精排 Top-3</text>
+    <text x="876" y="521" text-anchor="middle" class="stageSub" style="fill:#334155">低于置信度门槛直接返回空</text>
+    <rect x="750" y="540" width="252" height="32" rx="8" fill="#ffffff" stroke="#fdba74" stroke-width="1.2"/>
+    <text x="876" y="560" text-anchor="middle" class="stagePill" style="fill:#c2410c">宁缺毋滥 · 绝不硬凑废话</text>
+
+    <path d="M1020 516H1048" fill="none" stroke="#059669" stroke-width="2.2" marker-end="url(#arrowGreen)"/>
+
+    <!-- Stage 4 -->
+    <rect x="1050" y="446" width="294" height="140" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="1.8"/>
+    <text x="1197" y="475" text-anchor="middle" class="stageHead" style="fill:#065f46">④ 主动按需查 + 追尾注入</text>
+    <text x="1197" y="501" text-anchor="middle" class="stageSub" style="fill:#334155">取消每轮自动往头部强塞</text>
+    <text x="1197" y="521" text-anchor="middle" class="stageSub" style="fill:#334155">改由工具按需调用，追尾进窗</text>
+    <rect x="1068" y="540" width="258" height="32" rx="8" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.2"/>
+    <text x="1197" y="560" text-anchor="middle" class="stagePill" style="fill:#047857">零被动污染 · 保 KV Cache</text>
+  </g>
+</svg>

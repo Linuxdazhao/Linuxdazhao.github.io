@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="680" viewBox="0 0 1440 680" role="img" aria-labelledby="title desc">
+  <title id="title">代码即元能力：把 20 轮 O(N²) 串行调用压成 1 次沙盒脚本</title>
+  <desc id="desc">上栏对比 20 轮串行工具调用把原始 JSON 滚进历史膨胀至 150K+ Token 与沙盒 1 次脚本跑完仅回传 2K 结论（降 98.7%）；下栏展示代码作为通用 Agent 元能力的三大场景：确定性计算兜底、固化业务硬规则、高噪批量编排。</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#0f172a" stroke-opacity=".035" stroke-width="1"/>
+    </pattern>
+    <marker id="arrowRose" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto">
+      <path d="M0 1L10 5 0 9Z" fill="#e11d48"/>
+    </marker>
+    <marker id="arrowGreen" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto">
+      <path d="M0 1L10 5 0 9Z" fill="#10b981"/>
+    </marker>
+    <style>
+      .title{font:700 33px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#0f172a}
+      .sub{font:400 16px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#64748b}
+      .label{font:700 12.5px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1.1px;fill:#2563eb}
+      .labelPurple{font:700 12.5px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1.1px;fill:#7c3aed}
+      .cardTitle{font:700 15.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .cardLine{font:500 12.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .pillText{font:600 12px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .outcome{font:700 14px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .footer{font:600 13px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#475569}
+      .mono{font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.7px;fill:#64748b}
+    </style>
+  </defs>
+
+  <!-- Canvas background -->
+  <rect width="1440" height="680" fill="#fbfcfe"/>
+  <rect width="1440" height="680" fill="url(#grid)"/>
+
+  <!-- Header -->
+  <text x="64" y="62" class="title">代码即元能力：把 20 轮 O(N²) 串行调用压成 1 次沙盒脚本</text>
+  <text x="64" y="95" class="sub">让模型写代码在沙盒内一次性跑完循环、过滤与计算，原始大报文留在沙盒，主历史只收 2K 结论</text>
+  <text x="1376" y="62" text-anchor="end" class="mono">CODE EXECUTION META-TOOL · 150K → 2K (-98.7%)</text>
+
+  <!-- ==================== TOP PANEL: SERIAL VS SANDBOX BATCHING ==================== -->
+  <g>
+    <rect x="64" y="126" width="1312" height="256" rx="22" fill="#ffffff" stroke="#dbe3ec" stroke-width="2"/>
+    <text x="92" y="156" class="label">COMPARISON · SERIAL TOOL LOOP VS SANDBOX SCRIPT BATCHING</text>
+
+    <!-- Row A: Serial Anti-pattern -->
+    <rect x="92" y="174" width="1256" height="86" rx="14" fill="#fff1f2" stroke="#fda4af" stroke-width="1.6"/>
+    <rect x="110" y="194" width="166" height="46" rx="10" fill="#be123c"/>
+    <text x="193" y="222" text-anchor="middle" style="font:700 13.5px -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;fill:#ffffff">✗ 20 轮串行调工具</text>
+
+    <rect x="296" y="194" width="218" height="46" rx="9" fill="#ffffff" stroke="#fda4af" stroke-width="1.3"/>
+    <text x="405" y="222" text-anchor="middle" class="pillText" style="fill:#9f1239">Turn 1: 拉接口 → 原始 JSON 入史</text>
+    <path d="M514 217H544" fill="none" stroke="#e11d48" stroke-width="2" marker-end="url(#arrowRose)"/>
+
+    <rect x="546" y="194" width="234" height="46" rx="9" fill="#ffffff" stroke="#fda4af" stroke-width="1.3"/>
+    <text x="663" y="222" text-anchor="middle" class="pillText" style="fill:#9f1239">Turn 2..19: 带全部旧 JSON 重发</text>
+    <path d="M780 217H810" fill="none" stroke="#e11d48" stroke-width="2" marker-end="url(#arrowRose)"/>
+
+    <rect x="812" y="194" width="232" height="46" rx="9" fill="#ffe4e6" stroke="#fb7185" stroke-width="1.4"/>
+    <text x="928" y="222" text-anchor="middle" class="pillText" style="fill:#881337">Turn 20: 单任务膨胀至 150K+ Token</text>
+
+    <text x="1328" y="213" text-anchor="end" class="outcome" style="fill:#be123c">O(N²) 滚雪球计费</text>
+    <text x="1328" y="236" text-anchor="end" class="cardLine" style="font-size:12px;fill:#9f1239">延迟翻倍 · 心算易错</text>
+
+    <!-- Row B: Sandbox Code Execution -->
+    <rect x="92" y="274" width="1256" height="90" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="1.8"/>
+    <rect x="110" y="296" width="166" height="46" rx="10" fill="#059669"/>
+    <text x="193" y="324" text-anchor="middle" style="font:700 13.5px -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;fill:#ffffff">✓ 1 次沙盒代码跑完</text>
+
+    <rect x="296" y="296" width="194" height="46" rx="9" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.3"/>
+    <text x="393" y="324" text-anchor="middle" class="pillText" style="fill:#065f46">模型生成一小段 Python 脚本</text>
+    <path d="M490 319H520" fill="none" stroke="#10b981" stroke-width="2.2" marker-end="url(#arrowGreen)"/>
+
+    <rect x="522" y="296" width="286" height="46" rx="9" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.3"/>
+    <text x="665" y="324" text-anchor="middle" class="pillText" style="fill:#065f46">沙盒 1 次跑完 20 次拉取与过滤（不入史）</text>
+    <path d="M808 319H838" fill="none" stroke="#10b981" stroke-width="2.2" marker-end="url(#arrowGreen)"/>
+
+    <rect x="840" y="296" width="204" height="46" rx="9" fill="#d1fae5" stroke="#10b981" stroke-width="1.5"/>
+    <text x="942" y="324" text-anchor="middle" class="pillText" style="fill:#065f46">仅回传 ~2K 最终汇总结论</text>
+
+    <text x="1328" y="315" text-anchor="end" class="outcome" style="fill:#047857">150K → 2K（降 98.7%）</text>
+    <text x="1328" y="338" text-anchor="end" class="cardLine" style="font-size:12px;fill:#065f46">Anthropic 实测数据</text>
+  </g>
+
+  <!-- ==================== BOTTOM PANEL: THREE HIGH-VALUE PATTERNS ==================== -->
+  <g>
+    <rect x="64" y="402" width="1312" height="206" rx="22" fill="#ffffff" stroke="#ddd6fe" stroke-width="2"/>
+    <text x="92" y="432" class="labelPurple">THREE HIGH-VALUE PATTERNS · WHY MANUS &amp; OPENCLAW BUILD ON A CODING CORE</text>
+
+    <!-- Pattern 1 -->
+    <rect x="92" y="450" width="404" height="138" rx="14" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.6"/>
+    <text x="114" y="480" class="cardTitle" style="fill:#1e3a8a">1. 代码做确定性计算（兜底第 2 章弱项）</text>
+    <text x="114" y="510" class="cardLine" style="fill:#1e40af">• 数值统计、集合比对、排期与金额汇总</text>
+    <text x="114" y="536" class="cardLine" style="fill:#1e40af">• 一律写几行 Python 在沙盒跑出精确结果</text>
+    <text x="114" y="562" class="cardLine" style="fill:#475569">• 彻底替代容易算错的自然语言心算</text>
+
+    <!-- Pattern 2 -->
+    <rect x="518" y="450" width="404" height="138" rx="14" fill="#faf5ff" stroke="#a78bfa" stroke-width="1.6"/>
+    <text x="540" y="480" class="cardTitle" style="fill:#5b21b6">2. 代码固化业务硬规则</text>
+    <text x="540" y="510" class="cardLine" style="fill:#6d28d9">• 阶梯退款、风控阈值、权限矩阵等确定逻辑</text>
+    <text x="540" y="536" class="cardLine" style="fill:#6d28d9">• 沉淀为确定性校验函数，模型直接调用验证</text>
+    <text x="540" y="562" class="cardLine" style="fill:#475569">• 不让模型每次读长文案临时猜结果</text>
+
+    <!-- Pattern 3 -->
+    <rect x="944" y="450" width="404" height="138" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="1.6"/>
+    <text x="966" y="480" class="cardTitle" style="fill:#065f46">3. 代码做高噪批量编排</text>
+    <text x="966" y="510" class="cardLine" style="fill:#047857">• 循环拉取、清洗与聚合在沙盒内一次性完成</text>
+    <text x="966" y="536" class="cardLine" style="fill:#047857">• 原始大报文留沙盒，完全不污染主历史缓存</text>
+    <text x="966" y="562" class="cardLine" style="fill:#475569">• 过程 Token 最高降 98.7%，端到端大幅提速</text>
+  </g>
+
+  <!-- Footer -->
+  <line x1="64" y1="630" x2="1376" y2="630" stroke="#dbe3ec"/>
+  <text x="64" y="660" class="footer">工程结论：与其为每个业务场景堆几十个专用胶水工具，不如给模型一个安全的 Coding 沙盒内核</text>
+  <text x="1376" y="660" text-anchor="end" class="mono">DETERMINISTIC COMPUTE · RULE FUNCTIONS · SANDBOX BATCHING</text>
+</svg>

@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="860" viewBox="0 0 1440 860" role="img" aria-labelledby="title desc">
+  <title id="title">KV Cache 上下文排布规范：稳定性分层与尾部滚动断点</title>
+  <desc id="desc">上下两栏展示生产级 KV Cache 工程落地规范：上栏展示按变化概率从低到高分层（Constant、SessionStable、MidConversation、Messages、Tail 增量）与三种改动场景下的缓存失效爆炸半径对照；下栏展示每轮把 cache_control 断点滚动标在请求尾部有效文本消息上的计费复用机制及百炼 13 轮实测命中率数据。</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#0f172a" stroke-opacity=".035" stroke-width="1"/>
+    </pattern>
+    <marker id="arrowOrange" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto">
+      <path d="M0 1L10 5 0 9Z" fill="#ea580c"/>
+    </marker>
+    <style>
+      .title{font:700 34px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#0f172a}
+      .sub{font:400 16.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#64748b}
+      .label{font:700 13px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1.1px;fill:#2563eb}
+      .cardSub{font:700 18px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#0f172a}
+      .segTitle{font:700 15.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .segSub{font:500 12.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .segCode{font:600 11.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .rowLabel{font:700 14px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .barText{font:600 13px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .outcome{font:700 14px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .statNum{font:800 34px ui-monospace,SFMono-Regular,Menlo,monospace}
+      .statDesc{font:500 12.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#475569}
+      .footer{font:600 13.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#475569}
+      .mono{font:600 12.5px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.7px;fill:#64748b}
+    </style>
+  </defs>
+
+  <!-- Canvas background -->
+  <rect width="1440" height="860" fill="#fbfcfe"/>
+  <rect width="1440" height="860" fill="url(#grid)"/>
+
+  <!-- Header -->
+  <text x="64" y="62" class="title">KV Cache 上下文排布规范：稳定性分层与尾部滚动断点</text>
+  <text x="64" y="95" class="sub">越靠左越稳定以收窄失效爆炸半径；动态状态一律追尾并滚动标记 cache_control，每轮仅算增量 Δ(L)</text>
+  <text x="1376" y="62" text-anchor="end" class="mono">STABILITY LAYERING · ROLLING CACHE BREAKPOINT</text>
+
+  <!-- ==================== RULE 01: STABILITY LAYERING ==================== -->
+  <g>
+    <rect x="64" y="126" width="1312" height="356" rx="22" fill="#ffffff" stroke="#dbe3ec" stroke-width="2"/>
+    <text x="96" y="162" class="label">RULE 01 · PROMPT STABILITY LAYERING</text>
+    <text x="96" y="194" class="cardSub">请求序列按变化概率从低到高排布（工具与目录固定排序，严禁头部插入动态字段）</text>
+
+    <!-- Five-stage sequence bar -->
+    <g>
+      <!-- 1. Constant -->
+      <rect x="96" y="216" width="216" height="82" rx="13" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+      <text x="204" y="244" text-anchor="middle" class="segTitle" style="fill:#1e3a8a">Constant 常量层</text>
+      <text x="204" y="266" text-anchor="middle" class="segSub" style="fill:#1e40af">跨会话不变 · 发版才动</text>
+      <text x="204" y="285" text-anchor="middle" class="segCode" style="fill:#2563eb">身份规则 · 核心 Tools</text>
+
+      <!-- 2. SessionStable -->
+      <rect x="320" y="216" width="224" height="82" rx="13" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+      <text x="432" y="244" text-anchor="middle" class="segTitle" style="fill:#1e3a8a">SessionStable 会话层</text>
+      <text x="432" y="266" text-anchor="middle" class="segSub" style="fill:#1d4ed8">单次会话内禁止变化</text>
+      <text x="432" y="285" text-anchor="middle" class="segCode" style="fill:#3b82f6">AGENTS.md · Skills 索引</text>
+
+      <!-- 3. MidConversation -->
+      <rect x="552" y="216" width="224" height="82" rx="13" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+      <text x="664" y="244" text-anchor="middle" class="segTitle" style="fill:#065f46">MidConversation 目录层</text>
+      <text x="664" y="266" text-anchor="middle" class="segSub" style="fill:#047857">跨轮次固定排序不删减</text>
+      <text x="664" y="285" text-anchor="middle" class="segCode" style="fill:#059669">Deferred Tools 延迟目录</text>
+
+      <!-- 4. Messages -->
+      <rect x="784" y="216" width="324" height="82" rx="13" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+      <text x="946" y="244" text-anchor="middle" class="segTitle" style="fill:#0f172a">Messages 历史轨迹</text>
+      <text x="946" y="266" text-anchor="middle" class="segSub" style="fill:#334155">Append-only 只增不改</text>
+      <text x="946" y="285" text-anchor="middle" class="segCode" style="fill:#64748b">历史 User / Assistant / Tool 结果</text>
+
+      <!-- Dynamic boundary divider -->
+      <line x1="1122" y1="204" x2="1122" y2="306" stroke="#ea580c" stroke-width="2" stroke-dasharray="5 4"/>
+      <rect x="1087" y="182" width="70" height="22" rx="11" fill="#ea580c"/>
+      <text x="1122" y="197" text-anchor="middle" style="font:700 11px -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;fill:#ffffff">动态边界</text>
+
+      <!-- 5. Tail delta -->
+      <rect x="1136" y="216" width="208" height="82" rx="13" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+      <text x="1240" y="244" text-anchor="middle" class="segTitle" style="fill:#9a3412">Tail Δ(L) 本轮新增</text>
+      <text x="1240" y="266" text-anchor="middle" class="segSub" style="fill:#c2410c">每轮动态追尾</text>
+      <text x="1240" y="285" text-anchor="middle" class="segCode" style="fill:#ea580c">新提问 · 当前时间 · 状态栏</text>
+    </g>
+
+    <!-- Blast radius comparison bars -->
+    <g>
+      <!-- Row 1: Bad practice -->
+      <text x="96" y="350" class="rowLabel" style="fill:#be123c">✗ 头部塞动态时间</text>
+      <rect x="280" y="328" width="856" height="34" rx="8" fill="#ffe4e6" stroke="#fb7185" stroke-width="1.5"/>
+      <text x="708" y="350" text-anchor="middle" class="barText" style="fill:#9f1239">第 1 个字节即失配 → 后续数万 Token 100% 作废，每轮退回 O(N²) 全量 Prefill</text>
+      <text x="1154" y="350" class="outcome" style="fill:#be123c">命中率 0%（雪崩）</text>
+
+      <!-- Row 2: Partial change -->
+      <text x="96" y="396" class="rowLabel" style="fill:#b45309">◐ 工具目录变更</text>
+      <rect x="280" y="374" width="326" height="34" rx="8" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+      <text x="443" y="396" text-anchor="middle" class="barText" style="fill:#1e40af">✓ Constant + SessionStable 仍命中</text>
+      <rect x="612" y="374" width="524" height="34" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+      <text x="874" y="396" text-anchor="middle" class="barText" style="fill:#475569">仅变动点右侧重算（收窄爆炸半径）</text>
+      <text x="1154" y="396" class="outcome" style="fill:#2563eb">前两层稳态命中</text>
+
+      <!-- Row 3: Best practice -->
+      <text x="96" y="442" class="rowLabel" style="fill:#047857">✓ 规范多轮推进</text>
+      <rect x="280" y="420" width="728" height="34" rx="8" fill="#d1fae5" stroke="#10b981" stroke-width="1.5"/>
+      <text x="644" y="442" text-anchor="middle" class="barText" style="fill:#065f46">✓ 整段旧前缀（Sys + Tools + 全部历史）直接复用 KV Cache，跳过 Prefill</text>
+      <rect x="1014" y="420" width="122" height="34" rx="8" fill="#ffedd5" stroke="#f97316" stroke-width="1.5"/>
+      <text x="1075" y="442" text-anchor="middle" class="barText" style="fill:#9a3412">仅算 Δ(L)</text>
+      <text x="1154" y="442" class="outcome" style="fill:#047857">降至 O(L·N+L²) 增量</text>
+    </g>
+  </g>
+
+  <!-- ==================== RULE 02: ROLLING TAIL CACHE BREAKPOINT ==================== -->
+  <g>
+    <rect x="64" y="502" width="1312" height="290" rx="22" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+    <text x="96" y="538" class="label">RULE 02 · ROLLING TAIL CACHE BREAKPOINT</text>
+    <text x="96" y="570" class="cardSub">每轮将显式缓存断点挂在末尾有效文本块，让本轮新增 Δ(L) 在下一轮自动沉淀为低价旧前缀</text>
+
+    <!-- Turn N proportion bars -->
+    <rect x="96" y="598" width="624" height="76" rx="13" fill="#d1fae5" stroke="#10b981" stroke-width="2"/>
+    <text x="408" y="628" text-anchor="middle" class="segTitle" style="fill:#065f46">上一轮已缓存旧前缀（Sys + Tools + Messages 1..N-1）</text>
+    <text x="408" y="653" text-anchor="middle" class="segSub" style="fill:#047857">GPU 跳过 Prefill 零重算 · 显式缓存按标准价 ×10% 计费（不重复收创建费）</text>
+
+    <rect x="732" y="598" width="188" height="76" rx="13" fill="#ffedd5" stroke="#f97316" stroke-width="2"/>
+    <text x="826" y="628" text-anchor="middle" class="segTitle" style="fill:#9a3412">本轮新增 Δ(L)</text>
+    <text x="826" y="653" text-anchor="middle" class="segSub" style="fill:#c2410c">创建 ×125% · 下轮变旧前缀</text>
+
+    <!-- Callout boxes below bars -->
+    <rect x="96" y="706" width="324" height="62" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+    <text x="258" y="731" text-anchor="middle" style="font:700 13.5px -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;fill:#1e40af">为什么优先用显式缓存？</text>
+    <text x="258" y="753" text-anchor="middle" style="font:500 12px -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;fill:#2563eb">隐式命中不保底（偶发 0% 脱靶）且单价贵一倍</text>
+
+    <rect x="436" y="706" width="484" height="62" rx="12" fill="#fff7ed" stroke="#fb923c" stroke-width="1.5"/>
+    <text x="678" y="731" text-anchor="middle" style="font:700 13px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#c2410c">cache_control: {"type": "ephemeral"}</text>
+    <text x="678" y="753" text-anchor="middle" style="font:500 12px -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;fill:#9a3412">从末尾逆序找首条有文本消息（≥1024 Token 才标，跳过空 tool_calls 帧）</text>
+
+    <!-- Upward arrow pointing to tail of Δ(L) -->
+    <path d="M894 706V674" fill="none" stroke="#ea580c" stroke-width="2.4" marker-end="url(#arrowOrange)"/>
+    <text x="884" y="696" text-anchor="end" style="font:700 11.5px -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;fill:#ea580c">尾部断点</text>
+
+    <!-- Right benchmark card -->
+    <rect x="948" y="598" width="396" height="170" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.8"/>
+    <text x="974" y="626" class="label">PRODUCTION BENCHMARK · 13 TURNS</text>
+
+    <text x="974" y="674" class="statNum" style="fill:#0f172a">89.8%</text>
+    <text x="974" y="698" class="statDesc">显式加权命中率 · 中位 93.9%</text>
+
+    <text x="1168" y="674" class="statNum" style="fill:#059669">99.6%</text>
+    <text x="1168" y="698" class="statDesc">第 6 轮峰值 · 零灾难脱靶</text>
+
+    <line x1="974" y1="718" x2="1318" y2="718" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="974" y="746" style="font:600 12.5px -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;fill:#334155">综合输入费用压至无缓存约 12%，TTFT 随命中率线性缩短</text>
+  </g>
+
+  <!-- Footer -->
+  <line x1="64" y1="814" x2="1376" y2="814" stroke="#dbe3ec"/>
+  <text x="64" y="844" class="footer">防坑口诀：Tools 与 Skills 先固定排序再序列化 · 动态时间与状态栏永远追尾 · 断点随轮次向尾部滚动</text>
+  <text x="1376" y="844" text-anchor="end" class="mono">STATIC PREFIX LOCK · APPEND-ONLY · EXPLICIT CACHE CONTRACT</text>
+</svg>

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="602" viewBox="0 0 1440 602" role="img" aria-labelledby="title desc">
+  <title id="title">线上记忆三大治理底线：冲突覆盖、选择性遗忘与防投毒</title>
+  <desc id="desc">三根防线支柱展示线上 Agent 记忆库运维治理：柱 1 防新旧打架（写入前查重冲突并用失效时间戳归档旧事实）；柱 2 懂选择性遗忘（定期淘汰加高权重豁免，开放用户查看改删面板）；柱 3 防记忆投毒（来源信任分级、写库独立审查与 Vault 占位零明文落盘）。</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#0f172a" stroke-opacity=".035" stroke-width="1"/>
+    </pattern>
+    <style>
+      .title{font:700 33px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#0f172a}
+      .sub{font:400 16px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#64748b}
+      .labelSlate{font:700 12.5px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1.1px;fill:#475569}
+      .cardTitle{font:700 17.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#0f172a}
+      .pillarHead{font:700 16px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .probHead{font:700 13px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .probBody{font:500 12px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .fixHead{font:700 13.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .fixBody{font:500 12px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .mono{font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.7px;fill:#64748b}
+    </style>
+  </defs>
+
+  <!-- Canvas background -->
+  <rect width="1440" height="602" fill="#fbfcfe"/>
+  <rect width="1440" height="602" fill="url(#grid)"/>
+
+  <!-- Header -->
+  <text x="64" y="62" class="title">线上记忆三大治理底线：冲突覆盖、选择性遗忘与防投毒</text>
+  <text x="64" y="95" class="sub">记忆库不是只进不出的垃圾桶；上线必须管住新旧事实打架、历史陈旧膨胀，以及跨会话持久化投毒</text>
+  <text x="1376" y="62" text-anchor="end" class="mono">MEMORY GOVERNANCE · CONFLICT, DECAY &amp; SAFETY</text>
+
+  <!-- ==================== MAIN PANEL: THREE PILLARS ==================== -->
+  <g>
+    <rect x="64" y="124" width="1312" height="450" rx="22" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <text x="96" y="155" class="labelSlate">PRODUCTION GOVERNANCE · THREE MANDATORY GUARDRAILS</text>
+    <text x="96" y="183" class="cardTitle">线上维护三大支柱：每类失控故障都有对应的工程拦截动作</text>
+
+    <!-- Pillar 1: Conflict Resolution -->
+    <rect x="96" y="202" width="404" height="348" rx="16" fill="#fff7ed" stroke="#fb923c" stroke-width="1.8"/>
+    <text x="116" y="232" class="pillarHead" style="fill:#9a3412">柱 1 · 防过期打架（局部更新不毁证）</text>
+
+    <rect x="116" y="248" width="364" height="74" rx="11" fill="#fff1f2" stroke="#fda4af" stroke-width="1.3"/>
+    <text x="132" y="272" class="probHead" style="fill:#be123c">事故：过期记忆比没记忆更害人</text>
+    <text x="132" y="294" class="probBody" style="fill:#9f1239">新旧偏好并存左右横跳，或粗暴覆盖</text>
+    <text x="132" y="312" class="probBody" style="fill:#9f1239">直接抹掉旧证据，导致历史无法回溯</text>
+
+    <rect x="116" y="336" width="364" height="92" rx="11" fill="#ffffff" stroke="#fdba74" stroke-width="1.4"/>
+    <text x="132" y="362" class="fixHead" style="fill:#c2410c">① 写入前先检索同类旧事实</text>
+    <text x="132" y="388" class="fixBody" style="fill:#334155">检测新事实与现有高置信条目是否矛盾，</text>
+    <text x="132" y="408" class="fixBody" style="fill:#334155">不直接并排追加两套相反说法</text>
+
+    <rect x="116" y="440" width="364" height="92" rx="11" fill="#ffffff" stroke="#fdba74" stroke-width="1.4"/>
+    <text x="132" y="466" class="fixHead" style="fill:#c2410c">② 按时间线局部更新 + 保留原文溯源</text>
+    <text x="132" y="492" class="fixBody" style="fill:#334155">新结论生效时给旧条目打 expired_at</text>
+    <text x="132" y="512" class="fixBody" style="fill:#334155">归档而不硬删，随时可回溯原会话核对</text>
+
+    <!-- Pillar 2: Selective Forgetting -->
+    <rect x="518" y="202" width="404" height="348" rx="16" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.8"/>
+    <text x="538" y="232" class="pillarHead" style="fill:#1e3a8a">柱 2 · 懂选择性遗忘（防越攒越臭）</text>
+
+    <rect x="538" y="248" width="364" height="74" rx="11" fill="#fff1f2" stroke="#fda4af" stroke-width="1.3"/>
+    <text x="554" y="272" class="probHead" style="fill:#be123c">事故：只进不出或 TTL 一刀切</text>
+    <text x="554" y="294" class="probBody" style="fill:#9f1239">陈旧噪音量越滚越大拉低召回；若纯按</text>
+    <text x="554" y="312" class="probBody" style="fill:#9f1239">过期时间清理又误删低频但致命的红线</text>
+
+    <rect x="538" y="336" width="364" height="92" rx="11" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
+    <text x="554" y="362" class="fixHead" style="fill:#1d4ed8">① 定期淘汰 + 高权重豁免衰减</text>
+    <text x="554" y="388" class="fixBody" style="fill:#334155">临时排错上下文随周期过期淘汰；用户</text>
+    <text x="554" y="408" class="fixBody" style="fill:#334155">置顶偏好与核心业务红线永久豁免清理</text>
+
+    <rect x="538" y="440" width="364" height="92" rx="11" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
+    <text x="554" y="466" class="fixHead" style="fill:#1d4ed8">② 开放用户面板（可看 / 可改 / 可删）</text>
+    <text x="554" y="492" class="fixBody" style="fill:#334155">支持人工查看纠正错误记忆，并提供一</text>
+    <text x="554" y="512" class="fixBody" style="fill:#334155">键抹除入口，满足隐私与合规要求</text>
+
+    <!-- Pillar 3: Memory Poisoning Defense -->
+    <rect x="940" y="202" width="404" height="348" rx="16" fill="#fff1f2" stroke="#f43f5e" stroke-width="2.4"/>
+    <text x="960" y="232" class="pillarHead" style="fill:#be123c">柱 3 · 防记忆投毒（跨会话后门）</text>
+
+    <rect x="960" y="248" width="364" height="74" rx="11" fill="#ffe4e6" stroke="#fb7185" stroke-width="1.3"/>
+    <text x="976" y="272" class="probHead" style="fill:#9f1239">事故：提示注入持久潜伏跨会话</text>
+    <text x="976" y="294" class="probBody" style="fill:#881337">恶意网页或仓库 README 指令混进记忆，</text>
+    <text x="976" y="312" class="probBody" style="fill:#881337">几周后换新会话召回照样触发越权执行</text>
+
+    <rect x="960" y="336" width="364" height="92" rx="11" fill="#ffffff" stroke="#fda4af" stroke-width="1.4"/>
+    <text x="976" y="362" class="fixHead" style="fill:#be123c">① 强制来源信任分级（Provenance）</text>
+    <text x="976" y="388" class="fixBody" style="fill:#334155">严格标记来源是“用户确认”还是“外部</text>
+    <text x="976" y="408" class="fixBody" style="fill:#334155">抓取”，不可信网页严禁直写高权限记忆</text>
+
+    <rect x="960" y="440" width="364" height="92" rx="11" fill="#ffffff" stroke="#fda4af" stroke-width="1.4"/>
+    <text x="976" y="466" class="fixHead" style="fill:#be123c">② 写库独立审查 + 凭据零明文落盘</text>
+    <text x="976" y="492" class="fixBody" style="fill:#334155">写入前独立规则校验防指令混入；密码</text>
+    <text x="976" y="512" class="fixBody" style="fill:#334155">与 API Key 走第四章 Vault 占位严禁存库</text>
+  </g>
+</svg>

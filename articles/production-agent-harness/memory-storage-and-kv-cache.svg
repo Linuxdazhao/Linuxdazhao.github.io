@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="680" viewBox="0 0 1440 680" role="img" aria-labelledby="title desc">
+  <title id="title">双层记忆架构：原始历史保准确，编译视图省 Token（保缓存）</title>
+  <desc id="desc">左上展示底层不可变原始历史底座，用 BM25、FTS5、grep 与 CodeAct 直查原文保准确率；右上展示顶层可回溯编译视图（MEMORY.md 薄目录、导航树、Graph View 或规模化 Mem0/Zep），定位为平均砍 38% 查询 Token 并挂回原文指针；下栏强调读走追尾保 KV Cache、写走异步只产视图不删原文以绕开写入者天花板。</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#0f172a" stroke-opacity=".035" stroke-width="1"/>
+    </pattern>
+    <marker id="arrowGreen" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto">
+      <path d="M0 1L10 5 0 9Z" fill="#059669"/>
+    </marker>
+    <style>
+      .title{font:700 33px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#0f172a}
+      .sub{font:400 16px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#64748b}
+      .labelGreen{font:700 12.5px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1.1px;fill:#059669}
+      .labelBlue{font:700 12.5px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1.1px;fill:#2563eb}
+      .labelPurple{font:700 12.5px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1.1px;fill:#6d28d9}
+      .cardTitle{font:700 17px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#0f172a}
+      .stepHead{font:700 14.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .stepSub{font:500 12px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .rowHead{font:700 13.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .rowBody{font:500 12px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .footer{font:600 13px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#475569}
+      .mono{font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.7px;fill:#64748b}
+    </style>
+  </defs>
+
+  <!-- Canvas background -->
+  <rect width="1440" height="680" fill="#fbfcfe"/>
+  <rect width="1440" height="680" fill="url(#grid)"/>
+
+  <!-- Header -->
+  <text x="64" y="62" class="title">双层记忆架构：原始历史保准确，编译视图省 Token（保缓存）</text>
+  <text x="64" y="95" class="sub">底层留完整原文保准确，顶层建薄索引 / 视图省 Token，读走追尾保缓存、写走异步留底</text>
+  <text x="1376" y="62" text-anchor="end" class="mono">TWO-LAYER MEMORY · RAW TRUTH + COMPILED VIEW</text>
+
+  <!-- ==================== TOP LEFT: LAYER 1 RAW HISTORY BASE ==================== -->
+  <g>
+    <rect x="64" y="124" width="642" height="244" rx="20" fill="#ffffff" stroke="#a7f3d0" stroke-width="2"/>
+    <text x="92" y="154" class="labelGreen">LAYER 1 · IMMUTABLE RAW HISTORY（ACCURACY）</text>
+    <text x="92" y="182" class="cardTitle">底层：不可变原始历史底座（解决准确率，绝不丢原文）</text>
+
+    <!-- Flow -->
+    <rect x="92" y="200" width="268" height="58" rx="11" fill="#ecfdf5" stroke="#34d399" stroke-width="1.6"/>
+    <text x="226" y="224" text-anchor="middle" class="stepHead" style="fill:#065f46">原始带时间戳会话</text>
+    <text x="226" y="246" text-anchor="middle" class="stepSub" style="fill:#047857">永久留底 · 只增不改</text>
+
+    <path d="M360 229H398" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arrowGreen)"/>
+    <text x="379" y="220" text-anchor="middle" style="font:700 11px -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;fill:#059669">直查</text>
+
+    <rect x="400" y="200" width="278" height="58" rx="11" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.6"/>
+    <text x="539" y="224" text-anchor="middle" class="stepHead" style="fill:#1e3a8a">BM25 / FTS5 / CodeAct</text>
+    <text x="539" y="246" text-anchor="middle" class="stepSub" style="fill:#1d4ed8">grep 或 SQLite 写脚本直查</text>
+
+    <!-- Empirical pills -->
+    <rect x="92" y="272" width="586" height="34" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="110" y="294" class="rowBody" style="font-weight:600;fill:#0f172a">✓ Context as Infrastructure 实测仅用 BM25 + grep 达 85% / 91%（LoCoMo 文件派 74.0%）</text>
+
+    <rect x="92" y="316" width="586" height="34" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2"/>
+    <text x="110" y="338" class="rowBody" style="font-weight:600;fill:#065f46">✓ Raw-RAG 原始检索 + Rerank 7 组基准拿 6 个第一，每条结论能溯回原文消息</text>
+  </g>
+
+  <!-- ==================== TOP RIGHT: LAYER 2 COMPILED VIEW ==================== -->
+  <g>
+    <rect x="734" y="124" width="642" height="244" rx="20" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+    <text x="762" y="154" class="labelBlue">LAYER 2 · COMPILED VIEW &amp; INDEX（TOKEN EFFICIENCY）</text>
+    <text x="762" y="182" class="cardTitle">顶层：可回溯编译视图（不是更准，而是少读省 Token）</text>
+
+    <rect x="762" y="200" width="586" height="68" rx="12" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.6"/>
+    <text x="782" y="227" class="rowHead" style="fill:#1e3a8a">MEMORY.md 薄目录 / claim–evidence 导航树 / Graph View</text>
+    <text x="782" y="253" class="rowBody" style="fill:#1d4ed8">先看全局导航再精准下钻，平均砍 38% 查询 Token（最高 91%），延迟 140s → 30s</text>
+
+    <rect x="762" y="282" width="586" height="68" rx="12" fill="#faf5ff" stroke="#a78bfa" stroke-width="1.6"/>
+    <text x="782" y="309" class="rowHead" style="fill:#5b21b6">每条视图结论必须挂原文指针（海量多用户再配 Mem0 / Zep）</text>
+    <text x="782" y="335" class="rowBody" style="fill:#6d28d9">标明 session / message 溯源地址，视图不够用时随时落回底层查原始记录</text>
+  </g>
+
+  <!-- ==================== BOTTOM PANEL: READ CACHE-SAFE & WRITE LOSSLESS ==================== -->
+  <g>
+    <rect x="64" y="388" width="1312" height="218" rx="20" fill="#ffffff" stroke="#ddd6fe" stroke-width="2"/>
+    <text x="96" y="418" class="labelPurple">INTEGRATION DISCIPLINE · CACHE-SAFE READ &amp; LOSSLESS WRITE</text>
+    <text x="96" y="446" class="cardTitle">接入与更新两条工程铁律：读不破缓存，写不删原文（绕开写入者天花板）</text>
+
+    <!-- Iron Rule 1 -->
+    <rect x="96" y="464" width="606" height="122" rx="14" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.6"/>
+    <text x="118" y="493" class="rowHead" style="fill:#1e3a8a">铁律 1 · 读记忆保第二章 KV Cache（严禁中途改头部）</text>
+    <text x="118" y="527" class="rowBody" style="fill:#047857;font-weight:600">✓ 开局：只把极薄的 MEMORY.md 索引目录冻结进静态前缀</text>
+    <text x="118" y="559" class="rowBody" style="fill:#1d4ed8">✓ 会话中：查出的历史与视图走 tool_result 或尾部追尾，不改头部</text>
+
+    <!-- Iron Rule 2 -->
+    <rect x="738" y="464" width="606" height="122" rx="14" fill="#faf5ff" stroke="#a78bfa" stroke-width="1.6"/>
+    <text x="760" y="493" class="rowHead" style="fill:#5b21b6">铁律 2 · 后台异步只产视图，绝不覆盖或删除原文</text>
+    <text x="760" y="527" class="rowBody" style="fill:#be123c;font-weight:600">✗ 禁止小模型有损总结后丢原文（写漏细节，换旗舰模型也救不回）</text>
+    <text x="760" y="559" class="rowBody" style="fill:#6d28d9">✓ 会话结束后用 Flash 异步更新目录与视图，原始历史永久保留兜底</text>
+  </g>
+
+  <!-- Footer -->
+  <line x1="64" y1="628" x2="1376" y2="628" stroke="#dbe3ec"/>
+  <text x="64" y="658" class="footer">第一性原理：原文保底解决“找得准”，编译视图解决“读得少”；两层配合且不破前缀缓存</text>
+  <text x="1376" y="658" text-anchor="end" class="mono">RAW HISTORY TRUTH · VIEW FOR TOKEN SAVINGS · CACHE-SAFE</text>
+</svg>

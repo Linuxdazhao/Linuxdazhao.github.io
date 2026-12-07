@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="680" viewBox="0 0 1440 680" role="img" aria-labelledby="title desc">
+  <title id="title">常驻工具基座：5～7 个防呆接口与四要素报错自愈</title>
+  <desc id="desc">上栏展示 5～7 个常驻核心工具的五项防呆设计（对齐 Claude Code 训练分布、代码区优先 ripgrep+glob、分页带行号读取、Old→New 最小 diff 替换、写入即挂 Linter/类型检查）；下栏展示畸形参数程序修复、持久化 Shell 以及四要素结构化报错 tool_result 示例（遇错自主修复率从 60% 升至 95%）。</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#0f172a" stroke-opacity=".035" stroke-width="1"/>
+    </pattern>
+    <marker id="arrowBlue" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto">
+      <path d="M0 1L10 5 0 9Z" fill="#2563eb"/>
+    </marker>
+    <style>
+      .title{font:700 33px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#0f172a}
+      .sub{font:400 16px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#64748b}
+      .label{font:700 12.5px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1.1px;fill:#2563eb}
+      .labelPurple{font:700 12.5px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1.1px;fill:#7c3aed}
+      .cardTitle{font:700 17.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#0f172a}
+      .chipTitle{font:700 14px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .chipCode{font:600 11.5px ui-monospace,SFMono-Regular,Menlo,monospace}
+      .chipSub{font:500 11.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .codeLine{font:500 11.5px ui-monospace,SFMono-Regular,Menlo,monospace}
+      .codeAnno{font:600 11.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .footer{font:600 13px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#475569}
+      .mono{font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.7px;fill:#64748b}
+    </style>
+  </defs>
+
+  <!-- Canvas background -->
+  <rect width="1440" height="680" fill="#fbfcfe"/>
+  <rect width="1440" height="680" fill="url(#grid)"/>
+
+  <!-- Header -->
+  <text x="64" y="62" class="title">常驻工具基座：5～7 个防呆接口与四要素报错自愈</text>
+  <text x="64" y="95" class="sub">像 SIM 卡缺角一样防呆（Poka-yoke），顺应模型训练分布，把单步出错直接收口在当轮自愈</text>
+  <text x="1376" y="62" text-anchor="end" class="mono">MINIMAL ACI · POKA-YOKE · SELF-HEALING</text>
+
+  <!-- ==================== PART 01: 5 POKA-YOKE CORE PATTERNS ==================== -->
+  <g>
+    <rect x="64" y="126" width="1312" height="238" rx="22" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+    <text x="92" y="158" class="label">PART 01 · POKA-YOKE CORE TOOLS (5–7 PERMANENT TOOLS)</text>
+    <text x="92" y="186" class="cardTitle">收敛常驻基础工具并做足防呆，首轮调用少出错、Schema 更短</text>
+
+    <!-- Card 1 -->
+    <rect x="92" y="204" width="240" height="140" rx="14" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.6"/>
+    <text x="212" y="232" text-anchor="middle" class="chipTitle" style="fill:#1e3a8a">① 对齐训练分布</text>
+    <rect x="108" y="245" width="208" height="26" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.1"/>
+    <text x="212" y="262" text-anchor="middle" class="chipCode" style="fill:#1d4ed8">Read / Edit / Grep / Bash</text>
+    <text x="212" y="294" text-anchor="middle" class="chipSub" style="fill:#1e40af">沿用 Claude Code 命名与参式</text>
+    <text x="212" y="317" text-anchor="middle" class="chipSub" style="fill:#475569">少造异构轮子，首轮少重试</text>
+
+    <!-- Card 2 -->
+    <rect x="346" y="204" width="240" height="140" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="1.6"/>
+    <text x="466" y="232" text-anchor="middle" class="chipTitle" style="fill:#065f46">② 检索按场景选型</text>
+    <rect x="362" y="245" width="208" height="26" rx="6" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.1"/>
+    <text x="466" y="262" text-anchor="middle" class="chipCode" style="fill:#047857">ripgrep + glob</text>
+    <text x="466" y="294" text-anchor="middle" class="chipSub" style="fill:#065f46">代码/工作区实时零索引延迟</text>
+    <text x="466" y="317" text-anchor="middle" class="chipSub" style="fill:#475569">跨语义大库再上混合检索</text>
+
+    <!-- Card 3 -->
+    <rect x="600" y="204" width="240" height="140" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.6"/>
+    <text x="720" y="232" text-anchor="middle" class="chipTitle" style="fill:#0f172a">③ 分页带行号读取</text>
+    <rect x="616" y="245" width="208" height="26" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+    <text x="720" y="262" text-anchor="middle" class="chipCode" style="fill:#334155">offset + limit · 42: def</text>
+    <text x="720" y="294" text-anchor="middle" class="chipSub" style="fill:#334155">每行附真实行号消除定位歧义</text>
+    <text x="720" y="317" text-anchor="middle" class="chipSub" style="fill:#475569">截断必明写总行数，禁静默</text>
+
+    <!-- Card 4 -->
+    <rect x="854" y="204" width="240" height="140" rx="14" fill="#fff7ed" stroke="#fb923c" stroke-width="1.6"/>
+    <text x="974" y="232" text-anchor="middle" class="chipTitle" style="fill:#9a3412">④ 最小 diff 替换</text>
+    <rect x="870" y="245" width="208" height="26" rx="6" fill="#ffffff" stroke="#fdba74" stroke-width="1.1"/>
+    <text x="974" y="262" text-anchor="middle" class="chipCode" style="fill:#c2410c">Old String → New String</text>
+    <text x="974" y="294" text-anchor="middle" class="chipSub" style="fill:#9a3412">放弃易偏位的行号整行替换</text>
+    <text x="974" y="317" text-anchor="middle" class="chipSub" style="fill:#475569">唯一原文块匹配才执行写入</text>
+
+    <!-- Card 5 -->
+    <rect x="1108" y="204" width="240" height="140" rx="14" fill="#faf5ff" stroke="#a78bfa" stroke-width="1.6"/>
+    <text x="1228" y="232" text-anchor="middle" class="chipTitle" style="fill:#5b21b6">⑤ 写入即挂校验</text>
+    <rect x="1124" y="245" width="208" height="26" rx="6" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.1"/>
+    <text x="1228" y="262" text-anchor="middle" class="chipCode" style="fill:#6d28d9">Linter + TypeCheck</text>
+    <text x="1228" y="294" text-anchor="middle" class="chipSub" style="fill:#5b21b6">保存工具内嵌语法与类型检查</text>
+    <text x="1228" y="317" text-anchor="middle" class="chipSub" style="fill:#475569">改出报错同轮带回当场修正</text>
+  </g>
+
+  <!-- ==================== PART 02: SELF-HEALING & 4-ELEMENT ERROR ==================== -->
+  <g>
+    <rect x="64" y="384" width="1312" height="224" rx="22" fill="#ffffff" stroke="#ddd6fe" stroke-width="2"/>
+
+    <!-- Left column -->
+    <text x="92" y="416" class="labelPurple">PART 02 · RUNTIME SELF-HEALING</text>
+    <text x="92" y="444" class="cardTitle">参数容错 + 持久化 Shell + 四要素报错回喂</text>
+
+    <rect x="92" y="460" width="468" height="56" rx="11" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+    <text x="110" y="483" class="chipTitle" style="font-size:13px;fill:#1e3a8a">执行前程序修复畸形参 + 持久化 Shell</text>
+    <text x="110" y="504" class="chipSub" style="fill:#1d4ed8">自动纠转义 JSON 字符串；命令行跨轮保留 cwd 与环境变量</text>
+
+    <rect x="92" y="528" width="468" height="58" rx="11" fill="#ecfdf5" stroke="#34d399" stroke-width="1.6"/>
+    <text x="110" y="552" class="chipTitle" style="font-size:14px;fill:#065f46">遇错自主修复率：60% → 95%</text>
+    <text x="110" y="573" class="chipSub" style="fill:#047857">工具异常不中断会话，打包四要素回喂（配合第 2 章状态栏计数）</text>
+
+    <!-- Arrow -->
+    <path d="M568 518H602" fill="none" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arrowBlue)"/>
+
+    <!-- Right dark JSON card -->
+    <rect x="610" y="406" width="738" height="182" rx="14" fill="#0f172a"/>
+    <text x="632" y="432" class="label" style="font-size:11px;fill:#93c5fd">STANDARD 4-ELEMENT TOOL_RESULT EXAMPLE</text>
+    <text x="632" y="454" class="codeLine" style="fill:#94a3b8">{</text>
+    <text x="632" y="476" class="codeLine" style="fill:#fca5a5">  "error":   "FileNotFoundError: src/auth.ts not found",</text>
+    <text x="1156" y="476" class="codeAnno" style="fill:#fda4af">← ① 错误类型与描述</text>
+    <text x="632" y="499" class="codeLine" style="fill:#e2e8f0">  "args":    {"path": "src/auth.ts"},</text>
+    <text x="1156" y="499" class="codeAnno" style="fill:#cbd5e1">← ② 本次完整 JSON 参</text>
+    <text x="632" y="522" class="codeLine" style="fill:#93c5fd">  "context": "cwd=/app, nearby=['src/auth/index.ts']",</text>
+    <text x="1156" y="522" class="codeAnno" style="fill:#93c5fd">← ③ 精简上下文线索</text>
+    <text x="632" y="545" class="codeLine" style="fill:#86efac">  "hint":    "先用 glob 找正确路径，再重新调用 Read"</text>
+    <text x="1156" y="545" class="codeAnno" style="fill:#86efac">← ④ 可操作修复建议</text>
+    <text x="632" y="568" class="codeLine" style="fill:#94a3b8">}</text>
+  </g>
+
+  <!-- Footer -->
+  <line x1="64" y1="630" x2="1376" y2="630" stroke="#dbe3ec"/>
+  <text x="64" y="660" class="footer">设计底线：工具接口不要反模型直觉；报错信息不是写给日志看的，是给模型下一轮自愈用的</text>
+  <text x="1376" y="660" text-anchor="end" class="mono">CLAUDE CODE CONVENTIONS · MINIMAL DIFF · 4-ELEMENT ERROR</text>
+</svg>

@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="640" viewBox="0 0 1440 640" role="img" aria-labelledby="title desc">
+  <title id="title">线上 Bad Case 四级沉淀阶梯：改动越小、越易回滚越优先</title>
+  <desc id="desc">展示修补线上 Bad Case 的四级渐进阶梯：从 L1 更新知识库文档、L2 沉淀 SKILL.md 流程包、L3 下沉为确定性校验代码/Linter/CI（高频黄金解），到 L4 清洗干净轨迹做 SFT/RL 后训练，底部强调“约束优先于指导”原则。</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#0f172a" stroke-opacity=".035" stroke-width="1"/>
+    </pattern>
+    <marker id="arrowSlate" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto">
+      <path d="M0 1L10 5 0 9Z" fill="#64748b"/>
+    </marker>
+    <style>
+      .title{font:700 33px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#0f172a}
+      .sub{font:400 16px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#64748b}
+      .labelOrange{font:700 12.5px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1.1px;fill:#ea580c}
+      .cardTitle{font:700 17.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#0f172a}
+      .tierTag{font:700 12px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .tierHead{font:700 18px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .itemHead{font:700 13px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .itemBody{font:500 12.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .bottomPill{font:700 12.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .footer{font:600 13px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#475569}
+      .mono{font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.7px;fill:#64748b}
+    </style>
+  </defs>
+
+  <!-- Canvas background -->
+  <rect width="1440" height="640" fill="#fbfcfe"/>
+  <rect width="1440" height="640" fill="url(#grid)"/>
+
+  <!-- Header -->
+  <text x="64" y="62" class="title">线上 Bad Case 四级沉淀阶梯：改动越小、越易回滚越优先</text>
+  <text x="64" y="95" class="sub">按“最小 diff + 可回滚”从左到右逐级升级，优先用最轻、最确定的层解决问题</text>
+  <text x="1376" y="62" text-anchor="end" class="mono">BAD CASE EVOLUTION · MINIMAL DIFF</text>
+
+  <!-- ==================== MAIN PANEL ==================== -->
+  <g>
+    <rect x="64" y="124" width="1312" height="450" rx="22" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <text x="96" y="155" class="labelOrange">PROGRESSIVE REMEDIATION LADDER · MINIMAL DIFF &amp; ROLLBACK</text>
+    <text x="96" y="183" class="cardTitle">排错升级顺序：优先动最轻、最稳的一层，前三层兜住绝大多数线上问题</text>
+
+    <!-- Cost / Rollback Strip -->
+    <rect x="96" y="198" width="1248" height="30" rx="8" fill="#f1f5f9"/>
+    <text x="114" y="218" style="font:700 12.5px -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;fill:#047857">← 成本最低 · 分钟级生效 · 一键回滚（优先用）</text>
+    <text x="1326" y="218" text-anchor="end" style="font:700 12.5px -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;fill:#6d28d9">成本最高 · 周期长 · 需双轨防退化（最后手段） →</text>
+
+    <!-- L1: Docs -->
+    <rect x="96" y="244" width="292" height="242" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="1.8"/>
+    <rect x="114" y="260" width="96" height="24" rx="6" fill="#059669"/>
+    <text x="162" y="276" text-anchor="middle" class="tierTag" style="fill:#ffffff">L1 · 改文档</text>
+    <text x="114" y="312" class="tierHead" style="fill:#065f46">更新知识库</text>
+    <text x="114" y="344" class="itemHead" style="fill:#047857">症状：缺业务事实或规则更新</text>
+    <text x="114" y="370" class="itemBody" style="fill:#334155">做法：直接增改业务文档说明</text>
+    <text x="114" y="396" class="itemBody" style="fill:#475569">例：退款期限 7 天改为 15 天</text>
+    <rect x="114" y="432" width="256" height="36" rx="9" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.2"/>
+    <text x="242" y="455" text-anchor="middle" class="bottomPill" style="fill:#065f46">改动最小 · 即改即撤</text>
+
+    <!-- Arrow 1->2 -->
+    <path d="M388 365H412" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrowSlate)"/>
+
+    <!-- L2: Skill -->
+    <rect x="414" y="244" width="292" height="242" rx="14" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.8"/>
+    <rect x="432" y="260" width="96" height="24" rx="6" fill="#2563eb"/>
+    <text x="480" y="276" text-anchor="middle" class="tierTag" style="fill:#ffffff">L2 · 写流程</text>
+    <text x="432" y="312" class="tierHead" style="fill:#1e3a8a">沉淀 SKILL.md</text>
+    <text x="432" y="344" class="itemHead" style="fill:#1d4ed8">症状：懂规则但步骤总做乱</text>
+    <text x="432" y="370" class="itemBody" style="fill:#334155">做法：写成按需加载的 SOP</text>
+    <text x="432" y="396" class="itemBody" style="fill:#475569">例：线上故障排查标准流程</text>
+    <rect x="432" y="432" width="256" height="36" rx="9" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
+    <text x="560" y="455" text-anchor="middle" class="bottomPill" style="fill:#1e3a8a">按需触发 · 不污染前缀</text>
+
+    <!-- Arrow 2->3 -->
+    <path d="M706 365H730" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrowSlate)"/>
+
+    <!-- L3: Code / Linter / CI (Highlighted) -->
+    <rect x="732" y="244" width="292" height="242" rx="14" fill="#fff7ed" stroke="#f97316" stroke-width="2.6"/>
+    <rect x="750" y="260" width="96" height="24" rx="6" fill="#ea580c"/>
+    <text x="798" y="276" text-anchor="middle" class="tierTag" style="fill:#ffffff">L3 · 硬拦截</text>
+    <rect x="896" y="260" width="110" height="24" rx="6" fill="#ffedd5" stroke="#fb923c" stroke-width="1"/>
+    <text x="951" y="276" text-anchor="middle" class="tierTag" style="fill:#c2410c">★ 高频黄金解</text>
+    <text x="750" y="312" class="tierHead" style="fill:#9a3412">写死代码 / Linter / CI</text>
+    <text x="750" y="344" class="itemHead" style="fill:#c2410c">症状：提示强调十遍仍反复违规</text>
+    <text x="750" y="370" class="itemBody" style="fill:#334155">做法：下沉为确定性校验门禁</text>
+    <text x="750" y="396" class="itemBody" style="fill:#475569">例：金额越界或格式错直接拦住</text>
+    <rect x="750" y="432" width="256" height="36" rx="9" fill="#ffffff" stroke="#fb923c" stroke-width="1.4"/>
+    <text x="878" y="455" text-anchor="middle" class="bottomPill" style="fill:#9a3412">100% 硬兜底 · 不靠模型自觉</text>
+
+    <!-- Arrow 3->4 -->
+    <path d="M1024 365H1048" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrowSlate)"/>
+
+    <!-- L4: Fine-tuning -->
+    <rect x="1050" y="244" width="292" height="242" rx="14" fill="#faf5ff" stroke="#a78bfa" stroke-width="1.8"/>
+    <rect x="1068" y="260" width="96" height="24" rx="6" fill="#7c3aed"/>
+    <text x="1116" y="276" text-anchor="middle" class="tierTag" style="fill:#ffffff">L4 · 练模型</text>
+    <rect x="1224" y="260" width="100" height="24" rx="6" fill="#ede9fe"/>
+    <text x="1274" y="276" text-anchor="middle" class="tierTag" style="fill:#6d28d9">最后手段</text>
+    <text x="1068" y="312" class="tierHead" style="fill:#5b21b6">后训练（SFT / RL）</text>
+    <text x="1068" y="344" class="itemHead" style="fill:#6d28d9">症状：前三层做足仍能力不够</text>
+    <text x="1068" y="370" class="itemBody" style="fill:#334155">做法：洗干净轨迹做专项训练</text>
+    <text x="1068" y="396" class="itemBody" style="fill:#475569">例：垂直复杂决策能力短板</text>
+    <rect x="1068" y="432" width="256" height="36" rx="9" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.2"/>
+    <text x="1196" y="455" text-anchor="middle" class="bottomPill" style="fill:#5b21b6">成本最高 · 需双轨防退化</text>
+
+    <!-- Bottom Dark Iron Rule Banner -->
+    <rect x="96" y="506" width="1248" height="48" rx="12" fill="#0f172a"/>
+    <text x="720" y="535" text-anchor="middle" style="font:700 14px -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;fill:#f8fafc">工程铁律（约束优先于指导）：凡是能用确定性校验代码、Linter 或 CI 卡死的错误，绝不只写进 Prompt 祈祷模型自觉遵守</text>
+  </g>
+
+  <!-- Footer -->
+  <line x1="64" y1="596" x2="1376" y2="596" stroke="#dbe3ec"/>
+  <text x="64" y="624" class="footer">进化闭环：先按最小改动快速止血并随时可回滚，攒够高质量样本后再考虑训练底座</text>
+  <text x="1376" y="624" text-anchor="end" class="mono">DOCS → SKILL → CODE GATE → POST-TRAINING</text>
+</svg>

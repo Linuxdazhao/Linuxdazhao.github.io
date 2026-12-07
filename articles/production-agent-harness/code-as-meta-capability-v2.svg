@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="410" viewBox="0 0 1440 410" role="img" aria-labelledby="title desc">
+  <title id="title">让 Agent 写代码调工具：从逐轮调用到 Code Mode</title>
+  <desc id="desc">上栏对比传统 20 轮逐轮调工具把原始 JSON 滚进历史膨胀至 150K+ Token 与 Code Mode 编排 1 次沙盒跑完仅回传 2K 结论（降 98.7%）。</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#0f172a" stroke-opacity=".035" stroke-width="1"/>
+    </pattern>
+    <marker id="arrowRose" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto">
+      <path d="M0 1L10 5 0 9Z" fill="#e11d48"/>
+    </marker>
+    <marker id="arrowGreen" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto">
+      <path d="M0 1L10 5 0 9Z" fill="#10b981"/>
+    </marker>
+    <style>
+      .title{font:700 33px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#0f172a}
+      .sub{font:400 16px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#64748b}
+      .label{font:700 12.5px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1.1px;fill:#2563eb}
+      .labelPurple{font:700 12.5px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1.1px;fill:#7c3aed}
+      .cardTitle{font:700 15.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .cardLine{font:500 12.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .pillText{font:600 12px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .outcome{font:700 14px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .mono{font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.7px;fill:#64748b}
+    </style>
+  </defs>
+
+  <!-- Canvas background -->
+  <rect width="1440" height="410" fill="#fbfcfe"/>
+  <rect width="1440" height="410" fill="url(#grid)"/>
+
+  <!-- Header -->
+  <text x="64" y="62" class="title">让 Agent 写代码调工具：从逐轮调用到 Code Mode</text>
+  <text x="64" y="95" class="sub">把工具映射为沙盒内的可编程函数，让模型写一段短脚本一次性跑完多步调用、过滤与精确计算</text>
+  <text x="1376" y="62" text-anchor="end" class="mono">CODE MODE · 150K → 2K (-98.7%)</text>
+
+  <!-- ==================== TOP PANEL: TURN-BY-TURN VS CODE MODE ==================== -->
+  <g>
+    <rect x="64" y="126" width="1312" height="256" rx="22" fill="#ffffff" stroke="#dbe3ec" stroke-width="2"/>
+    <text x="92" y="156" class="label">COMPARISON · TURN-BY-TURN TOOL CALLS VS CODE MODE ORCHESTRATION</text>
+
+    <!-- Row A: Turn-by-turn Anti-pattern -->
+    <rect x="92" y="174" width="1256" height="86" rx="14" fill="#fff1f2" stroke="#fda4af" stroke-width="1.6"/>
+    <rect x="110" y="194" width="166" height="46" rx="10" fill="#be123c"/>
+    <text x="193" y="222" text-anchor="middle" style="font:700 13.5px -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;fill:#ffffff">✗ 传统逐轮调工具</text>
+
+    <rect x="296" y="194" width="218" height="46" rx="9" fill="#ffffff" stroke="#fda4af" stroke-width="1.3"/>
+    <text x="405" y="222" text-anchor="middle" class="pillText" style="fill:#9f1239">Turn 1: 拉接口 → 原始 JSON 入史</text>
+    <path d="M514 217H544" fill="none" stroke="#e11d48" stroke-width="2" marker-end="url(#arrowRose)"/>
+
+    <rect x="546" y="194" width="234" height="46" rx="9" fill="#ffffff" stroke="#fda4af" stroke-width="1.3"/>
+    <text x="663" y="222" text-anchor="middle" class="pillText" style="fill:#9f1239">Turn 2..19: 带全部旧 JSON 重发</text>
+    <path d="M780 217H810" fill="none" stroke="#e11d48" stroke-width="2" marker-end="url(#arrowRose)"/>
+
+    <rect x="812" y="194" width="232" height="46" rx="9" fill="#ffe4e6" stroke="#fb7185" stroke-width="1.4"/>
+    <text x="928" y="222" text-anchor="middle" class="pillText" style="fill:#881337">Turn 20: 单任务膨胀至 150K+ Token</text>
+
+    <text x="1328" y="213" text-anchor="end" class="outcome" style="fill:#be123c">O(N²) 滚雪球计费</text>
+    <text x="1328" y="236" text-anchor="end" class="cardLine" style="font-size:12px;fill:#9f1239">多轮往返高延迟</text>
+
+    <!-- Row B: Code Mode Orchestration -->
+    <rect x="92" y="274" width="1256" height="90" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="1.8"/>
+    <rect x="110" y="296" width="166" height="46" rx="10" fill="#059669"/>
+    <text x="193" y="324" text-anchor="middle" style="font:700 13.5px -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;fill:#ffffff">✓ Code Mode 编排</text>
+
+    <rect x="296" y="296" width="194" height="46" rx="9" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.3"/>
+    <text x="393" y="324" text-anchor="middle" class="pillText" style="fill:#065f46">模型写短脚本 (JS/TS/Python)</text>
+    <path d="M490 319H520" fill="none" stroke="#10b981" stroke-width="2.2" marker-end="url(#arrowGreen)"/>
+
+    <rect x="522" y="296" width="286" height="46" rx="9" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.3"/>
+    <text x="665" y="324" text-anchor="middle" class="pillText" style="fill:#065f46">沙盒内并发/循环调 tools.* 并就地过滤</text>
+    <path d="M808 319H838" fill="none" stroke="#10b981" stroke-width="2.2" marker-end="url(#arrowGreen)"/>
+
+    <rect x="840" y="296" width="204" height="46" rx="9" fill="#d1fae5" stroke="#10b981" stroke-width="1.5"/>
+    <text x="942" y="324" text-anchor="middle" class="pillText" style="fill:#065f46">主历史仅收 ~2K 提炼结论</text>
+
+    <text x="1328" y="315" text-anchor="end" class="outcome" style="fill:#047857">150K → 2K（降 98.7%）</text>
+    <text x="1328" y="338" text-anchor="end" class="cardLine" style="font-size:12px;fill:#065f46">单轮批处理低延迟</text>
+  </g>
+</svg>

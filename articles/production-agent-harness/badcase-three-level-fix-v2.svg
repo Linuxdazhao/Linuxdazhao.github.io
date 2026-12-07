@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="602" viewBox="0 0 1440 602" role="img" aria-labelledby="title desc">
+  <title id="title">Bad Case 三级沉淀阶梯：把软经验固化为硬约束</title>
+  <desc id="desc">展示修补线上 Bad Case 的三级 Harness 沉淀阶梯：从 L1 更新知识库文档、L2 沉淀 SKILL.md 流程包，到 L3 下沉为确定性校验代码/Linter/CI（终极确定解），底部强调“约束优先于指导”原则。</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#0f172a" stroke-opacity=".035" stroke-width="1"/>
+    </pattern>
+    <marker id="arrowSlate" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto">
+      <path d="M0 1L10 5 0 9Z" fill="#64748b"/>
+    </marker>
+    <style>
+      .title{font:700 33px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#0f172a}
+      .sub{font:400 16px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#64748b}
+      .labelOrange{font:700 12.5px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1.1px;fill:#ea580c}
+      .cardTitle{font:700 17.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#0f172a}
+      .tierTag{font:700 12px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .tierHead{font:700 18px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .itemHead{font:700 13px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .itemBody{font:500 12.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .bottomPill{font:700 12.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .mono{font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.7px;fill:#64748b}
+    </style>
+  </defs>
+
+  <!-- Canvas background -->
+  <rect width="1440" height="602" fill="#fbfcfe"/>
+  <rect width="1440" height="602" fill="url(#grid)"/>
+
+  <!-- Header -->
+  <text x="64" y="62" class="title">Bad Case 三级沉淀阶梯：把软经验固化为硬约束</text>
+  <text x="64" y="95" class="sub">按“最小 diff + 可回滚”在 Harness 侧自左向右逐级沉淀，把软要求一步步变成硬约束</text>
+  <text x="1376" y="62" text-anchor="end" class="mono">BAD CASE EVOLUTION · MINIMAL DIFF</text>
+
+  <!-- ==================== MAIN PANEL ==================== -->
+  <g>
+    <rect x="64" y="124" width="1312" height="450" rx="22" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <text x="96" y="155" class="labelOrange">PROGRESSIVE REMEDIATION LADDER · MINIMAL DIFF &amp; ROLLBACK</text>
+    <text x="96" y="183" class="cardTitle">排错升级顺序：缺事实补文档，缺步骤写 Skill，反复违规直接下沉为确定性代码门禁</text>
+
+    <!-- Cost / Determinism Strip -->
+    <rect x="96" y="198" width="1248" height="30" rx="8" fill="#f1f5f9"/>
+    <text x="114" y="218" style="font:700 12.5px -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;fill:#047857">← 改动最轻 · 分钟级生效 · 软上下文引导</text>
+    <text x="1326" y="218" text-anchor="end" style="font:700 12.5px -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;fill:#c2410c">约束最硬 · 零上下文开销 · 确定拦截 →</text>
+
+    <!-- L1: Docs -->
+    <rect x="96" y="244" width="392" height="242" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="1.8"/>
+    <rect x="118" y="260" width="96" height="24" rx="6" fill="#059669"/>
+    <text x="166" y="276" text-anchor="middle" class="tierTag" style="fill:#ffffff">L1 · 改文档</text>
+    <text x="118" y="312" class="tierHead" style="fill:#065f46">更新业务知识库</text>
+    <text x="118" y="344" class="itemHead" style="fill:#047857">症状：缺业务事实或口径变更</text>
+    <text x="118" y="370" class="itemBody" style="fill:#334155">做法：直接增改业务说明文档</text>
+    <text x="118" y="396" class="itemBody" style="fill:#475569">例：退款期限由 7 天改为 15 天</text>
+    <rect x="118" y="432" width="348" height="36" rx="9" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.2"/>
+    <text x="292" y="455" text-anchor="middle" class="bottomPill" style="fill:#065f46">改动最小 · 即改即撤</text>
+
+    <!-- Arrow 1->2 -->
+    <path d="M488 365H522" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrowSlate)"/>
+
+    <!-- L2: Skill -->
+    <rect x="524" y="244" width="392" height="242" rx="14" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.8"/>
+    <rect x="546" y="260" width="96" height="24" rx="6" fill="#2563eb"/>
+    <text x="594" y="276" text-anchor="middle" class="tierTag" style="fill:#ffffff">L2 · 写流程</text>
+    <text x="546" y="312" class="tierHead" style="fill:#1e3a8a">沉淀 SKILL.md</text>
+    <text x="546" y="344" class="itemHead" style="fill:#1d4ed8">症状：懂规则但多步排查总漏步</text>
+    <text x="546" y="370" class="itemBody" style="fill:#334155">做法：写成按需追尾加载的 SOP</text>
+    <text x="546" y="396" class="itemBody" style="fill:#475569">例：线上故障标准排查与回滚步骤</text>
+    <rect x="546" y="432" width="348" height="36" rx="9" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
+    <text x="720" y="455" text-anchor="middle" class="bottomPill" style="fill:#1e3a8a">按需触发 · 不污染公共前缀</text>
+
+    <!-- Arrow 2->3 -->
+    <path d="M916 365H950" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrowSlate)"/>
+
+    <!-- L3: Code / Hint / CI (Highlighted) -->
+    <rect x="952" y="244" width="392" height="242" rx="14" fill="#fff7ed" stroke="#f97316" stroke-width="2.6"/>
+    <rect x="974" y="260" width="96" height="24" rx="6" fill="#ea580c"/>
+    <text x="1022" y="276" text-anchor="middle" class="tierTag" style="fill:#ffffff">L3 · 硬拦截</text>
+    <rect x="1208" y="260" width="114" height="24" rx="6" fill="#ffedd5" stroke="#fb923c" stroke-width="1"/>
+    <text x="1265" y="276" text-anchor="middle" class="tierTag" style="fill:#c2410c">★ 反复违规首选</text>
+    <text x="974" y="312" class="tierHead" style="fill:#9a3412">写死代码 / 报错 Hint / CI</text>
+    <text x="974" y="344" class="itemHead" style="fill:#c2410c">症状：提示强调十遍仍偶发违规</text>
+    <text x="974" y="370" class="itemBody" style="fill:#334155">做法：下沉为参数校验、拦截钩子或门禁</text>
+    <text x="974" y="396" class="itemBody" style="fill:#475569">例：金额越界直接拦死、缺参返 Hint</text>
+    <rect x="974" y="432" width="348" height="36" rx="9" fill="#ffffff" stroke="#fb923c" stroke-width="1.4"/>
+    <text x="1148" y="455" text-anchor="middle" class="bottomPill" style="fill:#9a3412">确定兜底 · 不靠模型自觉</text>
+
+    <!-- Bottom Dark Iron Rule Banner -->
+    <rect x="96" y="506" width="1248" height="48" rx="12" fill="#0f172a"/>
+    <text x="720" y="535" text-anchor="middle" style="font:700 14px -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;fill:#f8fafc">约束优先于指导：凡是能用代码、结构化报错或 CI 卡住的错误，就不要只写进 Prompt 等模型自觉</text>
+  </g>
+</svg>

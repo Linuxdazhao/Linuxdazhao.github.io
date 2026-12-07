@@ -1,0 +1,216 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="820" viewBox="0 0 1440 820" role="img" aria-labelledby="title desc">
+  <title id="title">高信噪比尾部注入：Skills 渐进式披露与思考 Token 管控</title>
+  <desc id="desc">左右双栏展示静态前缀锁死后的尾部动态上下文工程：左栏展示 Lost in the Middle 的 U 型注意力衰减曲线与 Agent Skills 三层渐进式披露及单会话去重锚点机制；右栏对比无状态栏回扫心算与宿主外置 agent_status 追尾注入的实测收益，以及 API 参数层按调用性质分流 thinking_budget 的硬上限路由。</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#0f172a" stroke-opacity=".035" stroke-width="1"/>
+    </pattern>
+    <marker id="arrowBlue" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto">
+      <path d="M0 1L10 5 0 9Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrowGreen" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto">
+      <path d="M0 1L10 5 0 9Z" fill="#10b981"/>
+    </marker>
+    <marker id="arrowSlate" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto">
+      <path d="M0 1L10 5 0 9Z" fill="#475569"/>
+    </marker>
+    <marker id="arrowPurple" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto">
+      <path d="M0 1L10 5 0 9Z" fill="#7c3aed"/>
+    </marker>
+    <style>
+      .title{font:700 34px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#0f172a}
+      .sub{font:400 16.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#64748b}
+      .label{font:700 13px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1.1px;fill:#2563eb}
+      .labelPurple{font:700 13px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1.1px;fill:#7c3aed}
+      .panelTitle{font:700 22px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#0f172a}
+      .panelSub{font:400 14px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#64748b}
+      .cardTitle{font:700 15px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#0f172a}
+      .cardSub{font:500 12.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#334155}
+      .badgeText{font:700 11.5px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.7px;fill:#ffffff}
+      .codeLine{font:500 11px ui-monospace,SFMono-Regular,Menlo,monospace}
+      .axisLabel{font:600 11px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#64748b}
+      .noteText{font:600 12px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .metricNum{font:800 16.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#047857}
+      .metricSub{font:500 11.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#065f46}
+      .footer{font:600 13.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#475569}
+      .mono{font:600 12.5px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.7px;fill:#64748b}
+    </style>
+  </defs>
+
+  <!-- Canvas background -->
+  <rect width="1440" height="820" fill="#fbfcfe"/>
+  <rect width="1440" height="820" fill="url(#grid)"/>
+
+  <!-- Header -->
+  <text x="64" y="62" class="title">高信噪比尾部注入：Skills 渐进式披露与思考 Token 管控</text>
+  <text x="64" y="96" class="sub">锁死前缀缓存后，靠“按需加载防中段迷失”保注意力精度，靠“尾部状态栏 + 参数硬上限”砍掉无效思考费</text>
+  <text x="1376" y="62" text-anchor="end" class="mono">TAIL CONTEXT INJECTION · THINKING BUDGET CONTROL</text>
+
+  <!-- ==================== LEFT PANEL: AGENT SKILLS PROGRESSIVE DISCLOSURE ==================== -->
+  <g>
+    <rect x="64" y="130" width="642" height="662" rx="22" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+    <text x="90" y="164" class="label">PART 01 · AGENT SKILLS PROGRESSIVE DISCLOSURE</text>
+    <text x="90" y="196" class="panelTitle">Skills 三层渐进式披露（保注意力精度）</text>
+    <text x="90" y="220" class="panelSub">即便 KV Cache 全命中，头部塞满无关规则仍会触发中段迷失</text>
+
+    <!-- Lost in the Middle U-curve Card -->
+    <g>
+      <rect x="90" y="236" width="590" height="168" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
+      <text x="110" y="261" class="cardTitle" style="font-size:13.5px">Lost in the Middle · 长上下文 U 型注意力曲线</text>
+      <text x="660" y="261" text-anchor="end" class="axisLabel">Liu et al. (arXiv:2307.03172)</text>
+
+      <!-- Middle danger zone highlight -->
+      <rect x="292" y="276" width="196" height="98" rx="8" fill="#fff1f2" stroke="#fecdd3" stroke-width="1" stroke-dasharray="4 3"/>
+
+      <!-- Guide lines -->
+      <line x1="140" y1="294" x2="646" y2="294" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4"/>
+      <line x1="140" y1="362" x2="646" y2="362" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4"/>
+      <line x1="140" y1="376" x2="646" y2="376" stroke="#cbd5e1" stroke-width="1.2"/>
+
+      <!-- Y-axis ticks -->
+      <text x="132" y="298" text-anchor="end" class="axisLabel">75%</text>
+      <text x="132" y="366" text-anchor="end" class="axisLabel">55%</text>
+
+      <!-- U-shaped attention curve -->
+      <path d="M154 294 C 228 294, 282 362, 390 362 C 498 362, 552 298, 630 298" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+
+      <!-- Curve points & labels -->
+      <circle cx="154" cy="294" r="5" fill="#10b981"/>
+      <text x="166" y="288" class="noteText" style="fill:#047857">开头 ~75%</text>
+
+      <circle cx="390" cy="362" r="5.5" fill="#e11d48"/>
+      <text x="390" y="316" text-anchor="middle" class="noteText" style="font-size:11.5px;fill:#9f1239">巨型规则书埋在中段易被忽略</text>
+      <text x="390" y="344" text-anchor="middle" class="noteText" style="fill:#be123c">中段迷失跌至 ~55%</text>
+
+      <circle cx="630" cy="298" r="5" fill="#2563eb"/>
+      <text x="618" y="288" text-anchor="end" class="noteText" style="fill:#1d4ed8">尾部近因高关注</text>
+
+      <!-- X-axis caption -->
+      <text x="144" y="394" class="axisLabel">← 头部前缀</text>
+      <text x="390" y="394" text-anchor="middle" class="axisLabel" style="fill:#be123c">中段（注意力低谷）</text>
+      <text x="642" y="394" text-anchor="end" class="axisLabel" style="fill:#2563eb">尾部最新消息 →</text>
+    </g>
+
+    <!-- Arrow 1 -> 2 -->
+    <path d="M385 512V542" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+    <text x="398" y="532" class="noteText" style="font-size:11.5px;fill:#2563eb">模型判定命中某项技能 → 触发按需追尾加载</text>
+
+    <!-- Arrow 2 -> 3 -->
+    <path d="M385 648V678" fill="none" stroke="#10b981" stroke-width="2.2" marker-end="url(#arrowGreen)"/>
+    <text x="398" y="668" class="noteText" style="font-size:11.5px;fill:#059669">执行到具体步骤时按需读取 / 直接运行</text>
+
+    <!-- Layer 1 -->
+    <g>
+      <rect x="90" y="424" width="590" height="88" rx="14" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.8"/>
+      <rect x="108" y="442" width="74" height="24" rx="12" fill="#2563eb"/>
+      <text x="145" y="458" text-anchor="middle" class="badgeText">LAYER 1</text>
+      <text x="194" y="460" class="cardTitle" style="fill:#1e3a8a">常驻轻量目录</text>
+      <text x="662" y="459" text-anchor="end" class="noteText" style="font-size:11.5px;fill:#1d4ed8">会话初始化 · 几百 Token</text>
+      <text x="108" y="492" class="cardSub">仅注入技能 name + description，写清触发条件与明确反例（进 SessionStable 前缀）</text>
+    </g>
+
+    <!-- Layer 2 -->
+    <g>
+      <rect x="90" y="544" width="590" height="104" rx="14" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+      <rect x="108" y="562" width="74" height="24" rx="12" fill="#ea580c"/>
+      <text x="145" y="578" text-anchor="middle" class="badgeText">LAYER 2</text>
+      <text x="194" y="580" class="cardTitle" style="fill:#9a3412">按需追加 SKILL.md + 单份去重</text>
+      <text x="662" y="579" text-anchor="end" class="noteText" style="font-size:11.5px;fill:#c2410c">role: "user" 追尾 · 不破缓存</text>
+      <text x="108" y="611" class="cardSub">首次命中：完整操作手册追加至轨迹尾部作为锚点，落入尾部高关注区</text>
+      <text x="108" y="633" class="noteText" style="font-size:12px;fill:#c2410c">再次触发：仅在尾部补 1 行短提醒（同份 Skill 单会话最多注入 1 次，杜绝连塞白交钱）</text>
+    </g>
+
+    <!-- Layer 3 -->
+    <g>
+      <rect x="90" y="680" width="590" height="84" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="1.8"/>
+      <rect x="108" y="698" width="74" height="24" rx="12" fill="#10b981"/>
+      <text x="145" y="714" text-anchor="middle" class="badgeText">LAYER 3</text>
+      <text x="194" y="716" class="cardTitle" style="fill:#065f46">参考细则与脚本外置</text>
+      <text x="662" y="715" text-anchor="end" class="noteText" style="font-size:11.5px;fill:#047857">零常驻开销 · 按需 Read / Run</text>
+      <text x="108" y="746" class="cardSub">长参考文档、模板与执行脚本保留在技能子目录，仅当轮需要时局部读取或运行</text>
+    </g>
+  </g>
+
+  <!-- ==================== RIGHT PANEL: THINKING TOKEN CONTROL ==================== -->
+  <g>
+    <rect x="734" y="130" width="642" height="662" rx="22" fill="#ffffff" stroke="#ddd6fe" stroke-width="2"/>
+    <text x="760" y="164" class="labelPurple">PART 02 · THINKING TOKEN COST CONTROL</text>
+    <text x="760" y="196" class="panelTitle">控思考双保险：状态栏 + API 思考预算</text>
+    <text x="760" y="220" class="panelSub">把弱项“全文计数”降维成强项“尾部检索”，参数层按需限思考</text>
+
+    <!-- Bad Practice Card -->
+    <g>
+      <rect x="760" y="236" width="252" height="192" rx="14" fill="#fff1f2" stroke="#fecdd3" stroke-width="1.8"/>
+      <text x="778" y="262" class="cardTitle" style="font-size:13.5px;fill:#be123c">✗ 无状态栏（模型回扫心算）</text>
+      <text x="778" y="292" class="cardSub" style="font-size:12px;fill:#881337">• 遍历数万字数工具调用次数</text>
+      <text x="778" y="317" class="cardSub" style="font-size:12px;fill:#881337">• 动辄吐出上万字冗长思考链</text>
+      <text x="778" y="342" class="cardSub" style="font-size:12px;fill:#881337">• 仍频繁数错 / 漏掉未完成项</text>
+      <rect x="778" y="364" width="216" height="48" rx="9" fill="#ffe4e6" stroke="#fda4af" stroke-width="1.2"/>
+      <text x="886" y="384" text-anchor="middle" class="noteText" style="font-size:11.5px;fill:#9f1239">按高价输出侧计费 + 延迟飙升</text>
+      <text x="886" y="402" text-anchor="middle" class="cardSub" style="font-size:11px;fill:#be123c">靠 Prompt 劝“少想多干”基本无效</text>
+    </g>
+
+    <!-- Transition Arrow -->
+    <path d="M1016 332H1044" fill="none" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arrowBlue)"/>
+
+    <!-- Good Practice Card (Status Bar) -->
+    <g>
+      <rect x="1048" y="236" width="302" height="192" rx="14" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+      <text x="1066" y="262" class="cardTitle" style="font-size:13.5px;fill:#1e3a8a">✓ 宿主外置 &lt;agent_status&gt; 追尾</text>
+      <rect x="1066" y="276" width="266" height="112" rx="9" fill="#0f172a"/>
+      <text x="1078" y="297" class="codeLine" style="fill:#93c5fd">&lt;agent_status&gt;</text>
+      <text x="1078" y="316" class="codeLine" style="fill:#e2e8f0">- phone_call: 3/3 MAX REACHED</text>
+      <text x="1078" y="335" class="codeLine" style="fill:#e2e8f0">- git: feat/auth (2 modified)</text>
+      <text x="1078" y="354" class="codeLine" style="fill:#86efac">- TODO: [1]✓ [2]▶ [3]○</text>
+      <text x="1078" y="373" class="codeLine" style="fill:#93c5fd">&lt;/agent_status&gt;</text>
+      <text x="1199" y="411" text-anchor="middle" class="noteText" style="font-size:11.5px;fill:#1d4ed8">借末尾 role: "user" 注入 · 零前缀破坏</text>
+    </g>
+
+    <!-- Empirical Impact Strip -->
+    <g>
+      <rect x="760" y="442" width="590" height="60" rx="12" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.6"/>
+      <text x="782" y="468" class="metricNum">~10× 降幅</text>
+      <text x="782" y="488" class="metricSub">计数密集场景思考 Token 与延迟</text>
+      <line x1="984" y1="454" x2="984" y2="490" stroke="#a7f3d0" stroke-width="1.5"/>
+
+      <text x="1004" y="468" class="metricNum">21 轮 → 15 轮</text>
+      <text x="1004" y="488" class="metricSub">叠加 TODO 追踪收敛迭代轮数</text>
+      <line x1="1188" y1="454" x2="1188" y2="490" stroke="#a7f3d0" stroke-width="1.5"/>
+
+      <text x="1206" y="468" class="metricNum" style="font-size:15px">规则遵循追平</text>
+      <text x="1206" y="488" class="metricSub">小参数模型收益显著</text>
+    </g>
+
+    <!-- Thinking Budget Router Box -->
+    <g>
+      <rect x="760" y="520" width="590" height="244" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.8"/>
+      <text x="784" y="550" class="cardTitle">API 参数层控思考：按调用性质设硬顶或分档</text>
+      <text x="784" y="572" class="cardSub" style="font-size:12px;fill:#64748b">兼容精确 Token 预算上限与自适应推理强度档位两类原生接口</text>
+
+      <!-- Route 1: Auxiliary calls -->
+      <rect x="784" y="592" width="542" height="70" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <rect x="798" y="604" width="216" height="46" rx="9" fill="#f1f5f9"/>
+      <text x="906" y="624" text-anchor="middle" class="cardTitle" style="font-size:13px">短辅助调用</text>
+      <text x="906" y="642" text-anchor="middle" class="cardSub" style="font-size:11px;fill:#475569">标题 · 分类 · 提取 · 简压</text>
+
+      <path d="M1018 627H1050" fill="none" stroke="#475569" stroke-width="2.2" marker-end="url(#arrowSlate)"/>
+
+      <rect x="1054" y="604" width="258" height="46" rx="9" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+      <text x="1183" y="624" text-anchor="middle" class="codeLine" style="font-size:11.5px;font-weight:700;fill:#0f172a">off / effort: none|minimal</text>
+      <text x="1183" y="642" text-anchor="middle" class="cardSub" style="font-size:11px;fill:#475569">直接关闭或降至最低档 · 省多余输出费</text>
+
+      <!-- Route 2: Main loop reasoning -->
+      <rect x="784" y="676" width="542" height="70" rx="12" fill="#ffffff" stroke="#a78bfa" stroke-width="1.8"/>
+      <rect x="798" y="688" width="216" height="46" rx="9" fill="#faf5ff"/>
+      <text x="906" y="708" text-anchor="middle" class="cardTitle" style="font-size:13px;fill:#5b21b6">主循环复杂推理</text>
+      <text x="906" y="726" text-anchor="middle" class="cardSub" style="font-size:11px;fill:#6d28d9">规划 · 故障定位 · 代码修改</text>
+
+      <path d="M1018 711H1050" fill="none" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#arrowPurple)"/>
+
+      <rect x="1054" y="688" width="258" height="46" rx="9" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.4"/>
+      <text x="1183" y="708" text-anchor="middle" class="codeLine" style="font-size:11.5px;font-weight:700;fill:#5b21b6">budget ≤ 4K / effort: med</text>
+      <text x="1183" y="726" text-anchor="middle" class="cardSub" style="font-size:11px;fill:#6d28d9">卡死上限或按档控深 + 配足输出额度</text>
+    </g>
+  </g>
+
+</svg>

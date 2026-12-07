@@ -1,0 +1,292 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1040" viewBox="0 0 1440 1040" role="img" aria-labelledby="title desc">
+  <title id="title">从 ReAct 到生产级 Harness：边界划分、治理闭环与五大设计模式</title>
+  <desc id="desc">上半区对比 ReAct 无约束循环与生产级 Harness 治理闭环及外部 Environment 边界；底部展示贯穿全篇二至六章的五大底层设计模式（只增不改、渐进式披露、提议—审核分离、边界集+保留集、最小 diff+可回滚）。</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#0f172a" stroke-opacity=".035" stroke-width="1"/>
+    </pattern>
+    <marker id="arrowSlate" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto">
+      <path d="M0 1L10 5 0 9Z" fill="#475569"/>
+    </marker>
+    <marker id="arrowBlue" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto">
+      <path d="M0 1L10 5 0 9Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrowOrange" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto">
+      <path d="M0 1L10 5 0 9Z" fill="#ea580c"/>
+    </marker>
+    <marker id="arrowGreen" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto">
+      <path d="M0 1L10 5 0 9Z" fill="#10b981"/>
+    </marker>
+    <marker id="arrowPurple" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto">
+      <path d="M0 1L10 5 0 9Z" fill="#7c3aed"/>
+    </marker>
+    <style>
+      .title{font:700 34px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#0f172a}
+      .sub{font:400 17px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#64748b}
+      .label{font:700 13px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1.1px;fill:#2563eb}
+      .labelMuted{font:700 13px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1.1px;fill:#64748b}
+      .panelTitle{font:700 23px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#0f172a}
+      .panelSub{font:400 14.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#64748b}
+      .node{font:700 16.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#0f172a}
+      .nodeCode{font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#2563eb}
+      .nodeCodeDark{font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#475569}
+      .nodeSub{font:500 12.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#475569}
+      .chipTitle{font:700 13.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#0f172a}
+      .chipSub{font:600 10.5px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.4px;fill:#64748b}
+      .warnTitle{font:700 15px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#be123c}
+      .warnItem{font:500 13px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#881337}
+      .badgeText{font:700 12px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.9px;fill:#ffffff}
+      .edgeLabel{font:600 12px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#475569}
+      .edgeLabelMono{font:600 11.5px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#2563eb}
+      .footer{font:600 13.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#475569}
+      .mono{font:600 12.5px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.7px;fill:#64748b}
+      .edgeSlate{fill:none;stroke:#475569;stroke-width:2.2;marker-end:url(#arrowSlate)}
+      .edgeBlue{fill:none;stroke:#2563eb;stroke-width:2.4;marker-end:url(#arrowBlue)}
+      .edgeBlueDash{fill:none;stroke:#2563eb;stroke-width:2;stroke-dasharray:6 5;marker-end:url(#arrowBlue)}
+      .edgeOrange{fill:none;stroke:#ea580c;stroke-width:2.4;marker-end:url(#arrowOrange)}
+      .edgeOrangeDash{fill:none;stroke:#ea580c;stroke-width:2.2;stroke-dasharray:6 5;marker-end:url(#arrowOrange)}
+      .edgeGreen{fill:none;stroke:#10b981;stroke-width:2.4;marker-end:url(#arrowGreen)}
+      .edgePurple{fill:none;stroke:#7c3aed;stroke-width:2.4;marker-end:url(#arrowPurple)}
+      .edgePurpleDash{fill:none;stroke:#7c3aed;stroke-width:2.2;stroke-dasharray:6 5;marker-end:url(#arrowPurple)}
+    </style>
+  </defs>
+
+  <!-- Canvas background -->
+  <rect width="1440" height="1040" fill="#fbfcfe"/>
+  <rect width="1440" height="1040" fill="url(#grid)"/>
+
+  <!-- Header -->
+  <text x="64" y="64" class="title">从 ReAct 到生产级 Harness：边界划分与治理闭环</text>
+  <text x="64" y="98" class="sub">ReAct 解决“能做事”；Harness 划清 Model、Harness 与 Environment 边界，解决“不做错事、稳定且经济地做事”</text>
+  <text x="1376" y="64" text-anchor="end" class="mono">REACT → PRODUCTION HARNESS ARCHITECTURE</text>
+
+  <!-- ==================== LEFT PANEL: STANDARD REACT LOOP ==================== -->
+  <g>
+    <rect x="64" y="136" width="364" height="656" rx="22" fill="#ffffff" stroke="#dbe3ec" stroke-width="2"/>
+    <text x="92" y="168" class="labelMuted">REACT · REASON + ACT</text>
+    <text x="92" y="200" class="panelTitle">ReAct 循环</text>
+    <rect x="88" y="216" width="316" height="32" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="246" y="236" text-anchor="middle" class="nodeSub" style="font-size:12px;fill:#334155">Agent = LLM(大脑) + 上下文(眼睛) + 工具(手脚)</text>
+
+    <!-- Edges between ReAct nodes -->
+    <path d="M202 332V370" class="edgeSlate"/>
+    <path d="M202 436V474" class="edgeSlate"/>
+    <path d="M300 507H368V299H300" class="edgeOrangeDash"/>
+    <rect x="322" y="389" width="92" height="28" rx="8" fill="#fff7ed" stroke="#fdba74" stroke-width="1.2"/>
+    <text x="368" y="407" text-anchor="middle" class="edgeLabel" style="fill:#c2410c">无校验回灌</text>
+
+    <!-- ReAct nodes -->
+    <g>
+      <rect x="104" y="266" width="196" height="66" rx="14" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+      <text x="202" y="295" text-anchor="middle" class="node">Thought · 推理</text>
+      <text x="202" y="317" text-anchor="middle" class="nodeCodeDark">LLM REASONING</text>
+    </g>
+    <g>
+      <rect x="104" y="370" width="196" height="66" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+      <text x="202" y="399" text-anchor="middle" class="node">Action · 调工具</text>
+      <text x="202" y="421" text-anchor="middle" class="nodeCodeDark">DIRECT TOOL CALL</text>
+    </g>
+    <g>
+      <rect x="104" y="474" width="196" height="66" rx="14" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+      <text x="202" y="503" text-anchor="middle" class="node">Observation · 观测</text>
+      <text x="202" y="525" text-anchor="middle" class="nodeCodeDark">RAW RESULT / ERROR</text>
+    </g>
+
+    <!-- ReAct risks box -->
+    <rect x="88" y="572" width="316" height="196" rx="14" fill="#fff1f2" stroke="#fecdd3" stroke-width="1.8"/>
+    <text x="106" y="602" class="warnTitle">ReAct 直上生产的四大脆弱点</text>
+    <text x="106" y="636" class="warnItem" style="font-size:12.5px">• Action 无前置约束，幻觉或高危命令直通环境</text>
+    <text x="106" y="668" class="warnItem" style="font-size:12.5px">• Observation 报错原样回灌，原地重试烧穿账单</text>
+    <text x="106" y="700" class="warnItem" style="font-size:12.5px">• 缺独立 Verify 门禁，“动作失败却汇报成功”</text>
+    <text x="106" y="732" class="warnItem" style="font-size:12.5px">• 轨迹无控累积呈 O(N²) 暴涨，脏数据诱发注入</text>
+  </g>
+
+  <!-- ==================== RIGHT PANEL: PRODUCTION HARNESS ==================== -->
+  <g>
+    <rect x="456" y="136" width="920" height="656" rx="22" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+    <text x="488" y="168" class="label">HARNESS · GOVERNED LOOP</text>
+    <text x="488" y="200" class="panelTitle">Harness 生产级循环</text>
+
+    <!-- Top-right convergence exit pill -->
+    <rect x="1148" y="164" width="198" height="42" rx="21" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <text x="1247" y="190" text-anchor="middle" class="node" style="font-size:15px;fill:#065f46">✓ 任务收敛完成退出</text>
+
+    <!-- Convergence exit line (above Agent Boundary) -->
+    <path d="M894 260V185H1148" class="edgeGreen"/>
+    <text x="1021" y="176" text-anchor="middle" class="edgeLabelMono" style="fill:#059669">if not actions: break</text>
+
+    <!-- Agent Boundary container -->
+    <rect x="484" y="226" width="864" height="406" rx="18" fill="#f8fbff" stroke="#60a5fa" stroke-width="2" stroke-dasharray="8 6"/>
+    <rect x="504" y="213" width="278" height="26" rx="13" fill="#2563eb"/>
+    <text x="643" y="230" text-anchor="middle" class="badgeText">AGENT BOUNDARY · MODEL + HARNESS</text>
+
+    <!-- Row 1 horizontal connections -->
+    <path d="M720 304H788" class="edgeBlue"/>
+    <path d="M1000 304H1068" class="edgeBlue"/>
+    <text x="1034" y="294" text-anchor="middle" class="edgeLabelMono">actions</text>
+
+    <!-- Row 1 Node 1: Context Assembly -->
+    <g>
+      <rect x="508" y="260" width="212" height="88" rx="15" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+      <text x="614" y="291" text-anchor="middle" class="node">上下文组装</text>
+      <text x="614" y="313" text-anchor="middle" class="nodeCode">Harness.build_context()</text>
+      <text x="614" y="334" text-anchor="middle" class="nodeSub">前缀冻结 · Skills · 状态栏</text>
+    </g>
+
+    <!-- Row 1 Node 2: Model Inference -->
+    <g>
+      <rect x="788" y="260" width="212" height="88" rx="15" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+      <text x="894" y="291" text-anchor="middle" class="node">Model 推理决策</text>
+      <text x="894" y="313" text-anchor="middle" class="nodeCode">Model(ctx) → actions</text>
+      <text x="894" y="334" text-anchor="middle" class="nodeSub">动态规划或判定任务完成</text>
+    </g>
+
+    <!-- Row 1 Node 3: Constrain Gate -->
+    <g>
+      <rect x="1068" y="260" width="260" height="88" rx="15" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+      <text x="1198" y="291" text-anchor="middle" class="node">① 约束门（Constrain）</text>
+      <text x="1198" y="313" text-anchor="middle" class="nodeCode" style="fill:#c2410c">Harness.constrain(actions)</text>
+      <text x="1198" y="334" text-anchor="middle" class="nodeSub">权限分级 · 参数校验 · 指纹去重</text>
+    </g>
+
+    <!-- Row 2 connections & loops -->
+    <!-- Next turn upward arrow: from trajectory.append to build_context -->
+    <path d="M576 432V348" class="edgeBlue"/>
+    <text x="566" y="395" text-anchor="end" class="edgeLabel" style="fill:#1d4ed8">下一轮循环</text>
+
+    <!-- Self-heal loop: from Correct top corridor to trajectory.append -->
+    <path d="M1170 432V390H666V432" class="edgePurpleDash"/>
+    <text x="918" y="381" text-anchor="middle" class="edgeLabel" style="fill:#6d28d9">自愈恢复：静默重试 / 四要素报错回喂 / 断点续写</text>
+
+    <!-- Verify -> Append (Pass) -->
+    <path d="M788 476H720" class="edgeGreen"/>
+    <text x="754" y="466" text-anchor="middle" class="edgeLabel" style="fill:#059669">✓ 通过</text>
+
+    <!-- Verify -> Correct (Fail) -->
+    <path d="M1000 476H1068" class="edgePurple"/>
+    <text x="1034" y="466" text-anchor="middle" class="edgeLabel" style="fill:#7c3aed">✗ 未通过</text>
+
+    <!-- Row 2 Node 1: Append-only Trajectory -->
+    <g>
+      <rect x="508" y="432" width="212" height="88" rx="15" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+      <text x="614" y="463" text-anchor="middle" class="node">只增不改追加轨迹</text>
+      <text x="614" y="485" text-anchor="middle" class="nodeCode">trajectory.append()</text>
+      <text x="614" y="506" text-anchor="middle" class="nodeSub">中立格式 · 80% 阈值压缩</text>
+    </g>
+
+    <!-- Row 2 Node 2: Verify Gate -->
+    <g>
+      <rect x="788" y="432" width="212" height="88" rx="15" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+      <text x="894" y="463" text-anchor="middle" class="node">② 验证门（Verify）</text>
+      <text x="894" y="485" text-anchor="middle" class="nodeCode" style="fill:#047857">Harness.verify(Env)</text>
+      <text x="894" y="506" text-anchor="middle" class="nodeSub">Linter · 结构化状态断言</text>
+    </g>
+
+    <!-- Row 2 Node 3: Correct Gate -->
+    <g>
+      <rect x="1068" y="432" width="204" height="88" rx="15" fill="#faf5ff" stroke="#a78bfa" stroke-width="2"/>
+      <text x="1170" y="463" text-anchor="middle" class="node">③ 纠正门（Correct）</text>
+      <text x="1170" y="485" text-anchor="middle" class="nodeCode" style="fill:#6d28d9">Harness.correct(Env)</text>
+      <text x="1170" y="506" text-anchor="middle" class="nodeSub">重试 · 报错回喂 · 续写</text>
+    </g>
+
+    <!-- Circuit Breaker escalation -->
+    <path d="M1170 520V562" class="edgePurple"/>
+    <text x="1182" y="545" class="edgeLabel" style="fill:#6d28d9">失败达 3 次</text>
+    <rect x="1024" y="562" width="264" height="50" rx="12" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.8"/>
+    <text x="1156" y="584" text-anchor="middle" class="node" style="font-size:14.5px;fill:#5b21b6">⚡ 熔断降级（Circuit Breaker）</text>
+    <text x="1156" y="603" text-anchor="middle" class="nodeSub" style="font-size:12px;fill:#6d28d9">剥离签名切备用模型 / 移交人工</text>
+
+    <!-- Cross-boundary channels (Agent Boundary <-> Environment) -->
+    <!-- 0. Initial observe -->
+    <path d="M576 676V520" class="edgeBlueDash"/>
+    <text x="586" y="658" class="edgeLabel" style="fill:#1d4ed8">0. 初始 observe()</text>
+
+    <!-- Observation back to Verify -->
+    <path d="M894 676V520" class="edgeGreen"/>
+    <text x="904" y="658" class="edgeLabel" style="fill:#047857">observation（结构化观测结果）</text>
+
+    <!-- Allowed actions to Environment -->
+    <path d="M1306 348V676" class="edgeOrange"/>
+    <text x="1296" y="658" text-anchor="end" class="edgeLabel" style="fill:#c2410c">allowed_actions（已放行动作）</text>
+
+    <!-- Environment Box -->
+    <rect x="484" y="676" width="864" height="92" rx="16" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+    <text x="510" y="703" class="labelMuted">ENVIRONMENT · OUTSIDE AGENT</text>
+    <text x="510" y="731" class="node" style="font-size:16.5px">外部交互环境（含同进程仿真）</text>
+    <text x="510" y="753" class="nodeCodeDark">Environment.observe() / apply()</text>
+
+    <g>
+      <rect x="774" y="694" width="132" height="56" rx="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <text x="840" y="718" text-anchor="middle" class="chipTitle">沙盒源码与进程</text>
+      <text x="840" y="737" text-anchor="middle" class="chipSub">SANDBOX / SHELL</text>
+    </g>
+    <g>
+      <rect x="918" y="694" width="136" height="56" rx="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <text x="986" y="718" text-anchor="middle" class="chipTitle">外部数据库</text>
+      <text x="986" y="737" text-anchor="middle" class="chipSub">RLS / VIEW GUARD</text>
+    </g>
+    <g>
+      <rect x="1066" y="694" width="132" height="56" rx="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <text x="1132" y="718" text-anchor="middle" class="chipTitle">网页与外部 API</text>
+      <text x="1132" y="737" text-anchor="middle" class="chipSub">UNTRUSTED DATA</text>
+    </g>
+    <g>
+      <rect x="1210" y="694" width="120" height="56" rx="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <text x="1270" y="718" text-anchor="middle" class="chipTitle">用户与物理世界</text>
+      <text x="1270" y="737" text-anchor="middle" class="chipSub">USER / PHYSICAL</text>
+    </g>
+  </g>
+
+  <!-- ==================== BOTTOM BAND: FIVE CROSS-CUTTING PATTERNS ==================== -->
+  <g>
+    <rect x="64" y="814" width="1312" height="148" rx="18" fill="#ffffff" stroke="#dbe3ec" stroke-width="2"/>
+    <text x="86" y="844" class="node" style="font-size:16px">贯穿全篇的五大底层设计模式</text>
+    <text x="1354" y="843" text-anchor="end" class="labelMuted">FIVE CROSS-CUTTING HARNESS DISCIPLINES · CH2–CH6</text>
+
+    <!-- Pattern 1 -->
+    <g>
+      <rect x="86" y="858" width="244" height="88" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+      <text x="208" y="883" text-anchor="middle" class="chipTitle" style="fill:#1e3a8a">① 只增不改 · Append-only</text>
+      <text x="208" y="906" text-anchor="middle" class="nodeSub" style="font-size:12px;fill:#334155">历史前缀冻结，新状态追尾</text>
+      <text x="208" y="929" text-anchor="middle" class="nodeSub" style="font-size:11.5px;font-weight:600;fill:#1d4ed8">第二章 缓存 · 第四章 轨迹</text>
+    </g>
+
+    <!-- Pattern 2 -->
+    <g>
+      <rect x="342" y="858" width="244" height="88" rx="12" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+      <text x="464" y="883" text-anchor="middle" class="chipTitle" style="fill:#065f46">② 渐进式披露</text>
+      <text x="464" y="906" text-anchor="middle" class="nodeSub" style="font-size:12px;fill:#334155">目录索引常驻，细节按需加载</text>
+      <text x="464" y="929" text-anchor="middle" class="nodeSub" style="font-size:11.5px;font-weight:600;fill:#047857">第二/三章 技能工具 · 第六章 记忆</text>
+    </g>
+
+    <!-- Pattern 3 -->
+    <g>
+      <rect x="598" y="858" width="244" height="88" rx="12" fill="#faf5ff" stroke="#c4b5fd" stroke-width="1.5"/>
+      <text x="720" y="883" text-anchor="middle" class="chipTitle" style="fill:#5b21b6">③ 提议—审核分离</text>
+      <text x="720" y="906" text-anchor="middle" class="nodeSub" style="font-size:12px;fill:#334155">独立上下文，只审客观产物</text>
+      <text x="720" y="929" text-anchor="middle" class="nodeSub" style="font-size:11.5px;font-weight:600;fill:#6d28d9">第四章 审批 · 第五章 验收</text>
+    </g>
+
+    <!-- Pattern 4 -->
+    <g>
+      <rect x="854" y="858" width="244" height="88" rx="12" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5"/>
+      <text x="976" y="883" text-anchor="middle" class="chipTitle" style="fill:#9a3412">④ 边界集 + 保留集</text>
+      <text x="976" y="906" text-anchor="middle" class="nodeSub" style="font-size:12px;fill:#334155">新修用例与历史基线双轨回归</text>
+      <text x="976" y="929" text-anchor="middle" class="nodeSub" style="font-size:11.5px;font-weight:600;fill:#c2410c">第五章 回归测试与防退化</text>
+    </g>
+
+    <!-- Pattern 5 -->
+    <g>
+      <rect x="1110" y="858" width="244" height="88" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+      <text x="1232" y="883" text-anchor="middle" class="chipTitle" style="fill:#0f172a">⑤ 最小 diff + 可回滚</text>
+      <text x="1232" y="906" text-anchor="middle" class="nodeSub" style="font-size:12px;fill:#334155">小步原子变更，精准归因可撤</text>
+      <text x="1232" y="929" text-anchor="middle" class="nodeSub" style="font-size:11.5px;font-weight:600;fill:#475569">第三章 编辑 · 第五/六章 沉淀回滚</text>
+    </g>
+  </g>
+
+  <!-- Footer -->
+  <line x1="64" y1="984" x2="1376" y2="984" stroke="#dbe3ec"/>
+  <text x="64" y="1014" class="footer">核心公式：Agent = Model + Harness（上下文管理 + 工具接口 + 约束 + 验证 + 纠正）</text>
+  <text x="1376" y="1014" text-anchor="end" class="footer">工程铁律：确认无法恢复前不暴露中间态 · 安全校验只信结构化状态</text>
+</svg>

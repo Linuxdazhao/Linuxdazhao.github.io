@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="820" viewBox="0 0 1440 820" role="img" aria-labelledby="title desc">
+  <title id="title">工具链降本提质：从堆百个 MCP 串行调到精简 ACI 与代码批处理</title>
+  <desc id="desc">左右对比工具链设计反例与生产规范：左侧展示全量挂载百个专用工具带来的 30K 到 50K+ 启动税、前缀失效以及 20 轮串行拉取膨胀至 150K+ Token；右侧展示收敛至 5 到 7 个防呆基础工具、CLI 加薄 Skill 按需扩展，以及在沙盒内执行 1 次脚本批处理将过程压低最高 98.7% 的三层架构。</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#0f172a" stroke-opacity=".035" stroke-width="1"/>
+    </pattern>
+    <marker id="arrowSlate" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto">
+      <path d="M0 1L10 5 0 9Z" fill="#475569"/>
+    </marker>
+    <marker id="arrowOrange" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto">
+      <path d="M0 1L10 5 0 9Z" fill="#ea580c"/>
+    </marker>
+    <marker id="arrowPurple" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto">
+      <path d="M0 1L10 5 0 9Z" fill="#7c3aed"/>
+    </marker>
+    <style>
+      .title{font:700 31.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#0f172a}
+      .sub{font:400 16px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#64748b}
+      .label{font:700 12.5px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1.1px;fill:#2563eb}
+      .labelMuted{font:700 12.5px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1.1px;fill:#64748b}
+      .panelTitle{font:700 22px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#0f172a}
+      .panelSub{font:400 14px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#64748b}
+      .secTitle{font:700 15px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .itemText{font:500 13px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .chipTitle{font:700 13px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#0f172a}
+      .chipCode{font:600 11px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#2563eb}
+      .chipSub{font:500 11px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#475569}
+      .footer{font:600 13px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#475569}
+      .mono{font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.7px;fill:#64748b}
+    </style>
+  </defs>
+
+  <!-- Canvas background -->
+  <rect width="1440" height="820" fill="#fbfcfe"/>
+  <rect width="1440" height="820" fill="url(#grid)"/>
+
+  <!-- Header -->
+  <text x="64" y="62" class="title">工具链降本提质：从“堆百个 MCP 串行调”到“精简 ACI + 代码批处理”</text>
+  <text x="64" y="95" class="sub">把常驻工具收窄到 5～7 个并对齐主流训练分布；把多轮循环拉取移进沙盒脚本，只回传最终结论</text>
+  <text x="1376" y="62" text-anchor="end" class="mono">MINIMAL ACI · SANDBOX BATCHING</text>
+
+  <!-- ==================== LEFT PANEL: ANTI-PATTERN ==================== -->
+  <g>
+    <rect x="64" y="128" width="540" height="616" rx="22" fill="#ffffff" stroke="#fecdd3" stroke-width="2"/>
+    <text x="96" y="164" class="labelMuted" style="fill:#be123c">ANTI-PATTERN · TOOL BLOAT &amp; SERIAL LOOP</text>
+    <text x="96" y="196" class="panelTitle">堆百个 MCP 工具 + 20 轮串行拉取</text>
+    <text x="96" y="224" class="panelSub">开局未打字先占 30K～50K+ Token，过程原始数据每轮重发</text>
+
+    <!-- Card A: Startup Tax -->
+    <rect x="96" y="248" width="476" height="136" rx="14" fill="#fff1f2" stroke="#fda4af" stroke-width="1.8"/>
+    <text x="116" y="276" class="secTitle" style="fill:#be123c">1. 冷启动“工具税”：百个专用 Schema 全量常驻</text>
+    <text x="116" y="306" class="itemText" style="fill:#881337">• 还没开口先占 30K～50K+ Token，选工具准确率掉到 49%</text>
+    <text x="116" y="334" class="itemText" style="fill:#881337">• 任意 MCP 列表顺序抖动，都会直接击穿头部前缀缓存</text>
+    <text x="116" y="362" class="itemText" style="fill:#881337">• 服务端升级改参后，历史旧 tool_use 记录继续误导调错</text>
+
+    <!-- Down arrow -->
+    <path d="M334 384V416" fill="none" stroke="#ea580c" stroke-width="2.4" marker-end="url(#arrowOrange)"/>
+
+    <!-- Card B: Serial Loop Bloat -->
+    <rect x="96" y="416" width="476" height="170" rx="14" fill="#fff7ed" stroke="#fdba74" stroke-width="1.8"/>
+    <text x="116" y="444" class="secTitle" style="fill:#9a3412">2. 20 轮串行拉取：原始 JSON 滚进历史反复计费</text>
+
+    <rect x="116" y="462" width="196" height="44" rx="9" fill="#ffffff" stroke="#fdba74" stroke-width="1.5"/>
+    <text x="214" y="489" text-anchor="middle" style="font:600 12px -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;fill:#9a3412">Turn 1: 拉接口 → 塞入原始 JSON</text>
+    <path d="M312 484H344" fill="none" stroke="#ea580c" stroke-width="2" marker-end="url(#arrowOrange)"/>
+    <rect x="344" y="462" width="208" height="44" rx="9" fill="#ffffff" stroke="#fdba74" stroke-width="1.5"/>
+    <text x="448" y="489" text-anchor="middle" style="font:600 12px -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;fill:#9a3412">Turn 2..20: 带全部旧 JSON 重发</text>
+
+    <text x="116" y="538" class="itemText" style="fill:#9a3412">• 探索过程将单任务膨胀至 150K+ Token，端到端耗时翻倍</text>
+    <text x="116" y="566" class="itemText" style="fill:#9a3412">• 靠自然语言心算统计、集合比对极易算错，被迫多轮重试</text>
+
+    <!-- Bottom anti-pattern summary -->
+    <rect x="96" y="606" width="476" height="112" rx="14" fill="#ffe4e6" stroke="#fb7185" stroke-width="1.8"/>
+    <text x="334" y="638" text-anchor="middle" style="font:700 16px -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;fill:#9f1239">后果：贵 · 慢 · 错（O(N²) 历史滚雪球）</text>
+    <text x="334" y="668" text-anchor="middle" class="itemText" style="fill:#881337">每轮多带数万无效 Schema 与原始回包，前缀缓存还极易失效</text>
+    <text x="334" y="694" text-anchor="middle" class="itemText" style="fill:#881337">行号替换错位、畸形参数无人拦截，模型原地报错空转</text>
+  </g>
+
+  <!-- ==================== RIGHT PANEL: PRODUCTION STANDARD ==================== -->
+  <g>
+    <rect x="632" y="128" width="744" height="616" rx="22" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+    <text x="664" y="164" class="label">PRODUCTION STANDARD · MINIMAL ACI + SANDBOX CODE</text>
+    <text x="664" y="196" class="panelTitle">精简防呆基座 + 按需发现 + 代码沙盒批处理</text>
+    <text x="664" y="224" class="panelSub">常用工具对齐模型训练分布，复杂编排写成脚本一次性跑完</text>
+
+    <!-- Layer 1: Minimal Poka-yoke Core -->
+    <rect x="664" y="248" width="680" height="144" rx="16" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.8"/>
+    <text x="686" y="276" class="secTitle" style="fill:#1e3a8a">第 1 层 · 常驻防呆基座（收敛为 5～7 个通用基础工具）</text>
+
+    <g>
+      <rect x="686" y="292" width="152" height="82" rx="10" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.5"/>
+      <text x="762" y="317" text-anchor="middle" class="chipTitle">对齐训练分布</text>
+      <text x="762" y="338" text-anchor="middle" class="chipCode">Read / Edit / Bash</text>
+      <text x="762" y="359" text-anchor="middle" class="chipSub">沿用 Claude Code 范式</text>
+    </g>
+    <g>
+      <rect x="848" y="292" width="152" height="82" rx="10" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.5"/>
+      <text x="924" y="317" text-anchor="middle" class="chipTitle">分页带行号读取</text>
+      <text x="924" y="338" text-anchor="middle" class="chipCode">offset + limit</text>
+      <text x="924" y="359" text-anchor="middle" class="chipSub">行首附行号防错位</text>
+    </g>
+    <g>
+      <rect x="1010" y="292" width="152" height="82" rx="10" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.5"/>
+      <text x="1086" y="317" text-anchor="middle" class="chipTitle">最小 diff 替换</text>
+      <text x="1086" y="338" text-anchor="middle" class="chipCode">Old → New 唯一块</text>
+      <text x="1086" y="359" text-anchor="middle" class="chipSub">放弃行号整行替换</text>
+    </g>
+    <g>
+      <rect x="1172" y="292" width="152" height="82" rx="10" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.5"/>
+      <text x="1248" y="317" text-anchor="middle" class="chipTitle">写入即挂校验</text>
+      <text x="1248" y="338" text-anchor="middle" class="chipCode">Linter + 类型检查</text>
+      <text x="1248" y="359" text-anchor="middle" class="chipSub">报错同轮附带修正</text>
+    </g>
+
+    <!-- Layer 2: On-demand Expansion -->
+    <rect x="664" y="408" width="680" height="122" rx="16" fill="#ecfdf5" stroke="#34d399" stroke-width="1.8"/>
+    <text x="686" y="436" class="secTitle" style="fill:#065f46">第 2 层 · 按需扩展能力（砍掉开局几十 K 工具定义税）</text>
+
+    <rect x="686" y="452" width="312" height="62" rx="10" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.5"/>
+    <text x="842" y="476" text-anchor="middle" class="chipTitle" style="fill:#065f46">CLI + 薄 Skill 替代常驻 MCP</text>
+    <text x="842" y="499" text-anchor="middle" class="chipSub" style="fill:#047857">复用 gh / psql / 内部 CLI，升级改文档不污染历史</text>
+
+    <rect x="1012" y="452" width="312" height="62" rx="10" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.5"/>
+    <text x="1168" y="476" text-anchor="middle" class="chipTitle" style="fill:#065f46">Tool Search / defer_loading 按需加载</text>
+    <text x="1168" y="499" text-anchor="middle" class="chipSub" style="fill:#047857">锁死头部 tools=[] · 省 46.9%～98% · 49% → 74%</text>
+
+    <!-- Layer 3: Code Execution Meta-tool -->
+    <rect x="664" y="546" width="680" height="172" rx="16" fill="#faf5ff" stroke="#a78bfa" stroke-width="1.8"/>
+    <text x="686" y="574" class="secTitle" style="fill:#5b21b6">第 3 层 · 代码作为元能力（把 20 轮 O(N²) 重发压成 1 次沙盒执行）</text>
+
+    <rect x="686" y="592" width="188" height="64" rx="10" fill="#ffffff" stroke="#ddd6fe" stroke-width="1.5"/>
+    <text x="780" y="618" text-anchor="middle" class="chipTitle" style="fill:#5b21b6">模型生成 Python 脚本</text>
+    <text x="780" y="640" text-anchor="middle" class="chipSub" style="fill:#6d28d9">批处理循环与业务校验</text>
+
+    <path d="M874 624H904" fill="none" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#arrowPurple)"/>
+
+    <rect x="904" y="592" width="212" height="64" rx="10" fill="#ede9fe" stroke="#8b5cf6" stroke-width="1.5"/>
+    <text x="1010" y="618" text-anchor="middle" class="chipTitle" style="fill:#4c1d95">沙盒 1 次跑完 20 轮</text>
+    <text x="1010" y="640" text-anchor="middle" class="chipSub" style="fill:#5b21b6">原始 JSON 留沙盒不入历史</text>
+
+    <path d="M1116 624H1146" fill="none" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#arrowPurple)"/>
+
+    <rect x="1146" y="592" width="178" height="64" rx="10" fill="#d1fae5" stroke="#10b981" stroke-width="1.5"/>
+    <text x="1235" y="618" text-anchor="middle" class="chipTitle" style="fill:#065f46">仅回传精简结论</text>
+    <text x="1235" y="640" text-anchor="middle" class="chipSub" style="fill:#047857">150K → 2K（降 98.7%）</text>
+
+    <text x="686" y="682" class="itemText" style="fill:#5b21b6;font-size:12.5px">• 兼具“思考辅助（Python 精确算统计）”与“规则固化（阶梯退款 / 风控写进校验函数）”</text>
+    <text x="686" y="704" class="itemText" style="fill:#5b21b6;font-size:12.5px">• 持久化 Shell 保留工作目录与环境变量；报错按四要素结构化回喂，自愈率 60% → 95%</text>
+  </g>
+
+  <!-- Footer -->
+  <line x1="64" y1="768" x2="1376" y2="768" stroke="#dbe3ec"/>
+  <text x="64" y="798" class="footer">接口铁律：对齐主流训练分布 · 头部 tools=[] 全程锁定不破缓存 · 四要素结构化报错回喂（自愈率 60% → 95%）</text>
+  <text x="1376" y="798" text-anchor="end" class="mono">MINIMAL ACI · CLI + SKILL · CODE AS META-TOOL</text>
+</svg>

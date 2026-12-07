@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="680" viewBox="0 0 1440 680" role="img" aria-labelledby="title desc">
+  <title id="title">运行时故障定界与四道防空转保险丝</title>
+  <desc id="desc">上栏展示按 API 层、工具层、上下文层、控制流层定界的故障策略；下栏展示循环边界的四道确定性拦截 Hook（流式监控与续写、空转与假动作拦截、前后台分离与 3 次硬熔断、中立轨迹跨厂商切流）。</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#0f172a" stroke-opacity=".035" stroke-width="1"/>
+    </pattern>
+    <marker id="arrowBlue" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto">
+      <path d="M0 1L10 5 0 9Z" fill="#2563eb"/>
+    </marker>
+    <style>
+      .title{font:700 33px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#0f172a}
+      .sub{font:400 16px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#64748b}
+      .label{font:700 12.5px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1.1px;fill:#2563eb}
+      .cardTitle{font:700 18px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#0f172a}
+      .boxHead{font:700 14px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .boxLine{font:500 12.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .chipTitle{font:700 13.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .chipSub{font:500 12px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+      .footer{font:600 13px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#475569}
+      .mono{font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.7px;fill:#64748b}
+    </style>
+  </defs>
+
+  <!-- Canvas background -->
+  <rect width="1440" height="680" fill="#fbfcfe"/>
+  <rect width="1440" height="680" fill="url(#grid)"/>
+
+  <!-- Header -->
+  <text x="64" y="62" class="title">运行时故障定界与四道防空转保险丝</text>
+  <text x="64" y="95" class="sub">先拆分可重试基建噪声与不可重试逻辑错，再在循环外用确定性 Hook 拦住“界面看似在工作、后台死循环烧钱”</text>
+  <text x="1376" y="62" text-anchor="end" class="mono">FOUR-LAYER FAULT TAXONOMY · LOOP GUARDS</text>
+
+  <!-- ==================== STEP 01: FOUR-LAYER FAULT TAXONOMY ==================== -->
+  <g>
+    <rect x="64" y="124" width="1312" height="156" rx="20" fill="#ffffff" stroke="#dbe3ec" stroke-width="2"/>
+    <text x="92" y="154" class="label">STEP 01 · FOUR-LAYER FAULT CLASSIFICATION</text>
+    <text x="92" y="182" class="cardTitle" style="font-size:17px">按故障位置定界，查表决定“退避重试 / 自愈回喂 / 立即熔断”</text>
+
+    <rect x="92" y="198" width="302" height="64" rx="12" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.6"/>
+    <text x="243" y="224" text-anchor="middle" class="chipTitle" style="fill:#1e3a8a">API 层 · 429 限流 / 过载 / 截断</text>
+    <text x="243" y="246" text-anchor="middle" class="chipSub" style="fill:#1d4ed8">指数退避 + 抖动 · 尊重 Retry-After</text>
+
+    <rect x="410" y="198" width="302" height="64" rx="12" fill="#fff7ed" stroke="#fb923c" stroke-width="1.6"/>
+    <text x="561" y="224" text-anchor="middle" class="chipTitle" style="fill:#9a3412">工具层 · 幻觉调用 / 重复报错</text>
+    <text x="561" y="246" text-anchor="middle" class="chipSub" style="fill:#c2410c">程序修复畸形参 · 四要素报错自愈</text>
+
+    <rect x="728" y="198" width="302" height="64" rx="12" fill="#faf5ff" stroke="#a78bfa" stroke-width="1.6"/>
+    <text x="879" y="224" text-anchor="middle" class="chipTitle" style="fill:#5b21b6">上下文层 · 窗口溢出 / 坏配对</text>
+    <text x="879" y="246" text-anchor="middle" class="chipSub" style="fill:#6d28d9">80% 同前缀压缩 · 生产补占位符</text>
+
+    <rect x="1046" y="198" width="302" height="64" rx="12" fill="#fff1f2" stroke="#fda4af" stroke-width="1.6"/>
+    <text x="1197" y="224" text-anchor="middle" class="chipTitle" style="fill:#9f1239">控制流层 · 死循环 / 死亡螺旋</text>
+    <text x="1197" y="246" text-anchor="middle" class="chipSub" style="fill:#be123c">指纹去重拦截 · 连续 3 次硬熔断</text>
+  </g>
+
+  <!-- ==================== STEP 02: FOUR RUNTIME LOOP GUARDS ==================== -->
+  <g>
+    <rect x="64" y="300" width="1312" height="304" rx="22" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+    <text x="96" y="332" class="label">STEP 02 · RUNTIME LOOP GUARDS</text>
+    <text x="96" y="362" class="cardTitle">确认无法恢复前不向用户暴露中间态：四道确定性拦截 Hook</text>
+
+    <!-- Guard 1 -->
+    <rect x="96" y="382" width="292" height="198" rx="15" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.8"/>
+    <rect x="114" y="398" width="256" height="30" rx="8" fill="#dbeafe"/>
+    <text x="242" y="418" text-anchor="middle" class="boxHead" style="fill:#1e3a8a">1. 流式监控与断点续写</text>
+    <text x="116" y="454" class="boxLine" style="fill:#1e3a8a">• 空闲 Watchdog 定时掐断</text>
+    <text x="128" y="474" class="boxLine" style="fill:#1e40af">“连着不出字”静默卡死</text>
+    <text x="116" y="504" class="boxLine" style="fill:#1e3a8a">• SSE 句子级哈希去重，拦住</text>
+    <text x="128" y="524" class="boxLine" style="fill:#1e40af">百次复读（实测 685 次）</text>
+    <text x="116" y="556" class="boxLine" style="fill:#1e3a8a">• 触顶按预填或追尾指令续写</text>
+
+    <path d="M388 481H414" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+    <!-- Guard 2 -->
+    <rect x="414" y="382" width="292" height="198" rx="15" fill="#fff7ed" stroke="#fb923c" stroke-width="1.8"/>
+    <rect x="432" y="398" width="256" height="30" rx="8" fill="#ffedd5"/>
+    <text x="560" y="418" text-anchor="middle" class="boxHead" style="fill:#9a3412">2. 空转与假动作拦截</text>
+    <text x="434" y="454" class="boxLine" style="fill:#9a3412">• 拦截只出思考或“再确认下”</text>
+    <text x="446" y="474" class="boxLine" style="fill:#c2410c">却始终不调工具的空回合</text>
+    <text x="434" y="504" class="boxLine" style="fill:#9a3412">• 工具名+参数哈希指纹去重，</text>
+    <text x="446" y="524" class="boxLine" style="fill:#c2410c">原地打转立即要求换策略</text>
+    <text x="434" y="556" class="boxLine" style="fill:#9a3412">• 前 500 字相似度超 80% 纠偏</text>
+
+    <path d="M706 481H732" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+    <!-- Guard 3 -->
+    <rect x="732" y="382" width="292" height="198" rx="15" fill="#faf5ff" stroke="#a78bfa" stroke-width="1.8"/>
+    <rect x="750" y="398" width="256" height="30" rx="8" fill="#ede9fe"/>
+    <text x="878" y="418" text-anchor="middle" class="boxHead" style="fill:#5b21b6">3. 分级重试与 3 次熔断</text>
+    <text x="752" y="454" class="boxLine" style="fill:#5b21b6">• 前后台分离：标题/联想等辅助</text>
+    <text x="764" y="474" class="boxLine" style="fill:#6d28d9">调用失败即弃，不抢主配额</text>
+    <text x="752" y="504" class="boxLine" style="fill:#5b21b6">• 压缩/续写/重试独立计数，连</text>
+    <text x="764" y="524" class="boxLine" style="fill:#6d28d9">败 3 次立即熔断降级或转人工</text>
+    <text x="752" y="556" class="boxLine" style="fill:#5b21b6">• 异常与退出钩子严禁再调 LLM</text>
+
+    <path d="M1024 481H1050" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+    <!-- Guard 4 -->
+    <rect x="1050" y="382" width="292" height="198" rx="15" fill="#ecfdf5" stroke="#34d399" stroke-width="1.8"/>
+    <rect x="1068" y="398" width="256" height="30" rx="8" fill="#d1fae5"/>
+    <text x="1196" y="418" text-anchor="middle" class="boxHead" style="fill:#065f46">4. 中立轨迹跨厂商切流</text>
+    <text x="1070" y="454" class="boxLine" style="fill:#065f46">• 轨迹剥离单家私有格式，拆出</text>
+    <text x="1082" y="474" class="boxLine" style="fill:#047857">可移植摘要与不可移植签名</text>
+    <text x="1070" y="504" class="boxLine" style="fill:#065f46">• 主模型过载时剥离私有签名，</text>
+    <text x="1082" y="524" class="boxLine" style="fill:#047857">无缝切换备用模型接着跑完</text>
+    <text x="1070" y="556" class="boxLine" style="fill:#065f46">• 训练采样模式拒修坏配对防污染</text>
+  </g>
+
+  <!-- Footer -->
+  <line x1="64" y1="628" x2="1376" y2="628" stroke="#dbe3ec"/>
+  <text x="64" y="658" class="footer">真实红线：压缩无熔断曾单会话重试 3000 余次（日均 25 万无效调用）；溢出退出钩子调 LLM 会触发无限递归</text>
+  <text x="1376" y="658" text-anchor="end" class="mono">WATCHDOG · 3-STRIKE BREAKER · PORTABLE TRACE</text>
+</svg>
