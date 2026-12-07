@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "缰绳握在人手里：Agent Harness 标准化后，工程师还要握住什么？"
+title: "Harness 标准化后，工程师还需要做哪些工程设计和决策"
 date: 2026-12-07 20:30:00 +0800
 categories: [AI, Agent, Engineering]
 tags: [agent, harness, context, memory, evaluation]
@@ -8,9 +8,9 @@ description: "Harness 标准化之后，权限红线、缓存治理、工具契�
 image: /articles/production-agent-harness/production-agent-harness-cover.png
 ---
 
-![缰绳握在人手里：Agent Harness 封面](/articles/production-agent-harness/production-agent-harness-cover.png)
+![Harness 标准化后，工程师还需要做哪些工程设计和决策](/articles/production-agent-harness/production-agent-harness-cover.png)
 
-> 发布说明：本文已在微信公众号「阿里云 AgentCore」发布，公众号标题为《Harness 标准化后，工程师还需要做哪些工程设计和决策》，见[公众号版本](https://mp.weixin.qq.com/s?__biz=MzcwOTMzMTQyMA==&mid=2247517629&idx=1&sn=239f3fff9b0f73444da3ea2257199680)；同时收录于开源项目《AI Agent Handbook》构建篇第 03 章（[GitHub](https://github.com/aliyun/ai-agent-handbook)，[在线阅读](https://aliyun.github.io/ai-agent-handbook/build/chapter-03/harness-practice.html)）。
+> 发布说明：本文已在微信公众号「阿里云 AgentCore」发布，见[公众号版本](https://mp.weixin.qq.com/s?__biz=MzcwOTMzMTQyMA==&mid=2247517629&idx=1&sn=239f3fff9b0f73444da3ea2257199680)；同时收录于开源项目《AI Agent Handbook》构建篇第 03 章（[GitHub](https://github.com/aliyun/ai-agent-handbook)，[在线阅读](https://aliyun.github.io/ai-agent-handbook/build/chapter-03/harness-practice.html)）。
 
 > 各自手搓 `while` 循环、拼 Prompt、写正则兜底的阶段已经过去了。各大模型厂商都在投入 Harness，从官方 Agent SDK 到托管运行时，循环调度、工具接入、沙盒和状态管理都有了标准实现。
 >
